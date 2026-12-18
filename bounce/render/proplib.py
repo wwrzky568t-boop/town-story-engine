@@ -698,12 +698,23 @@ def tree(k):
     k.sphere(2.4, (0, -0.4, 9.0), "#46a74b", rough=0.9)
 
 
+
+def fridge(k):
+    """A tall white kitchen fridge (2.6 wide, 6.4 tall) with two doors and silver handles, magnets on top door."""
+    k.box((2.6, 2.2, 6.4), (0, 0, 3.2), "#f4f6f8", rough=0.3, bevel=0.12)
+    k.box((2.62, 0.06, 0.06), (0, 1.12, 4.3), "#9ca3af", bevel=0.0)                         # door gap
+    for z0, z1 in ((4.6, 5.9), (1.0, 3.9)):
+        k.box((0.12, 0.14, z1 - z0), (0.95, 1.2, (z0 + z1) / 2), "#c0c6ce", rough=0.2, bevel=0.04)   # handles
+    for i, c in enumerate(("#ef4444", "#3b82f6", "#facc15")):
+        k.box((0.3, 0.06, 0.3), (-0.8 + i * 0.45, 1.13, 5.4 - (i % 2) * 0.4), c, bevel=0.03)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake pepper_cloud lettuce lettuce_gold carrot_cake crown tree").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake pepper_cloud lettuce lettuce_gold carrot_cake crown tree fridge").split()}
 
 
 def build(name, parent=None):

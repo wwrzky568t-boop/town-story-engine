@@ -1170,6 +1170,38 @@
     "face:stare",
     "face:shock"
    ]
+  },
+  {
+   "words": [
+    "fridge",
+    "refrigerator"
+   ],
+   "need": [
+    "prop:fridge"
+   ]
+  },
+  {
+   "words": [
+    "threw",
+    "throw",
+    "throws"
+   ],
+   "need": [
+    "verb:throw",
+    "prop:lettuce",
+    "held:lettuce"
+   ]
+  },
+  {
+   "words": [
+    "principal"
+   ],
+   "need": [
+    "prop:sign",
+    "sign",
+    "set:school_front",
+    "set:school_hall"
+   ]
   }
  ]
 }

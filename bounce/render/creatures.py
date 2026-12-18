@@ -11,7 +11,7 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   frita       Papa Frita: a happy orange egg mascot with a green sprout, big eyes, a red-and-white striped band and
               teal shoes ("frita:cracked" = the cracked-smile, red-eyed version for the scary turn). ~5.9 tall at 1.
   hare        Patrick: a tall brown hare standing upright, huge staring amber eyes, very long black-tipped ears,
-              paws held at the chest ("hare:blink" = eyes shut). ~7.4 tall at scale 1; use 1.3-1.6 for "taller
+              paws held at the chest ("hare:blink" = eyes shut, "hare:bowtie" = red bow tie, "hare:blink+bowtie"). ~7.4 tall at scale 1; use 1.3-1.6 for "taller
               than my dad". Lean / lunge him with a path key's pitch (6th value).
 
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
@@ -250,7 +250,7 @@ def frita(k, cracked=False):
         k.sphere(0.3, (sx * 2.45, 0.12, 2.7), "#ffffff", scale=(1, 0.8, 1.1), rough=0.4)
 
 
-def hare(k, blink=False):
+def hare(k, blink=False, bowtie=False):
     """Patrick the giant staring hare (2026-12-18). Upright on his hind legs, faces +y, ~7.4 tall at scale 1."""
     fur, dark, belly, pink, tip = "#9c7651", "#6a4d31", "#eee3cf", "#e8a3a0", "#1d1712"
     k.sphere(1.0, (0, 0, 2.7), fur, scale=(1.15, 1.0, 1.75), rough=0.8)                     # tall body
@@ -288,6 +288,10 @@ def hare(k, blink=False):
                   k.sphere(1.0, (sx * 0.62, 0.17, 7.45), pink, scale=(0.22, 0.08, 1.45), rough=0.6),
                   k.sphere(1.0, (sx * 0.95, 0.03, 9.0), tip, scale=(0.3, 0.16, 0.55), rough=0.8)):
             o.rotation_euler = rot
+    if bowtie:                                             # Patrick the assistant: a red bow tie
+        for sx in (-1, 1):
+            k.box((0.55, 0.2, 0.45), (sx * 0.32, 0.95, 4.65), "#dc2626", rot=(0, sx * 12, 0), bevel=0.08)
+        k.box((0.22, 0.24, 0.24), (0, 1.0, 4.65), "#b91c1c", bevel=0.06)
 
 
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
@@ -311,7 +315,7 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     elif style == "frita":                           # "frita" or "frita:cracked"
         frita(k, cracked=(arg == "cracked"))
     elif style == "hare":                            # "hare" or "hare:blink"
-        hare(k, blink=(arg == "blink"))
+        hare(k, blink="blink" in arg.split("+"), bowtie="bowtie" in arg.split("+"))
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc

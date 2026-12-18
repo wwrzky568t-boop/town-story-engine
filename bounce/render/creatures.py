@@ -10,6 +10,9 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
   frita       Papa Frita: a happy orange egg mascot with a green sprout, big eyes, a red-and-white striped band and
               teal shoes ("frita:cracked" = the cracked-smile, red-eyed version for the scary turn). ~5.9 tall at 1.
+  hare        Patrick: a tall brown hare standing upright, huge staring amber eyes, very long black-tipped ears,
+              paws held at the chest ("hare:blink" = eyes shut). ~7.4 tall at scale 1; use 1.3-1.6 for "taller
+              than my dad". Lean / lunge him with a path key's pitch (6th value).
 
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
 Used through the turkey/creature system: plan beat "turkeys": [{"id": "q", "style": "queen", "scale": 4, ...}].
@@ -18,7 +21,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "frita")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "frita", "hare")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -247,6 +250,46 @@ def frita(k, cracked=False):
         k.sphere(0.3, (sx * 2.45, 0.12, 2.7), "#ffffff", scale=(1, 0.8, 1.1), rough=0.4)
 
 
+def hare(k, blink=False):
+    """Patrick the giant staring hare (2026-12-18). Upright on his hind legs, faces +y, ~7.4 tall at scale 1."""
+    fur, dark, belly, pink, tip = "#9c7651", "#6a4d31", "#eee3cf", "#e8a3a0", "#1d1712"
+    k.sphere(1.0, (0, 0, 2.7), fur, scale=(1.15, 1.0, 1.75), rough=0.8)                     # tall body
+    k.sphere(0.9, (0, 0.32, 2.45), belly, scale=(0.95, 0.75, 1.45), rough=0.8)              # pale belly
+    k.sphere(0.95, (0, 0.05, 4.35), fur, scale=(0.9, 0.85, 0.75), rough=0.8)                # chest / neck
+    for sx in (-1, 1):
+        k.sphere(0.85, (sx * 0.75, -0.1, 1.2), fur, scale=(0.75, 1.3, 1.0), rough=0.8)      # haunches
+        k.box((0.55, 1.9, 0.38), (sx * 0.62, 0.55, 0.2), dark, bevel=0.15)                  # long hind feet
+        k.box((0.5, 0.35, 0.3), (sx * 0.62, 1.45, 0.17), belly, bevel=0.12)                 # pale toes
+        k.cyl(0.17, 1.2, (sx * 0.42, 0.75, 3.55), fur, rot=(35, 0, 0), rough=0.8)           # front legs, held up
+        k.sphere(0.24, (sx * 0.38, 1.05, 3.05), belly, scale=(1, 1, 0.8), rough=0.8)        # paws at the chest
+    # head: round, with a snout, pink nose and whiskers
+    k.sphere(1.0, (0, 0.25, 5.55), fur, scale=(0.95, 1.0, 0.88), rough=0.8)
+    k.sphere(0.48, (0, 1.05, 5.2), belly, scale=(1.0, 0.75, 0.75), rough=0.8)               # muzzle
+    k.sphere(0.15, (0, 1.4, 5.38), pink, scale=(1.3, 0.8, 0.9), rough=0.4)                  # nose
+    k.box((0.06, 0.06, 0.22), (0, 1.38, 5.1), dark)                                         # mouth line
+    for sx in (-1, 1):
+        for dz, rz in ((0.05, 8), (-0.08, -6)):
+            k.box((1.1, 0.03, 0.03), (sx * 0.65, 1.25, 5.25 + dz), "#f5f0e6", rot=(0, sx * rz, 0))   # whiskers
+    # the eyes: huge, amber, staring (or shut)
+    for sx in (-1, 1):
+        ex, ey, ez = sx * 0.55, 0.95, 5.78
+        k.sphere(0.39, (ex, ey - 0.03, ez), "#3a2816", scale=(1.0, 0.55, 1.06), rough=0.5)          # thin dark rim
+        if not blink:
+            k.sphere(0.36, (ex, ey + 0.02, ez), "#d99a2b", scale=(1, 0.55, 1.05), rough=0.25)      # amber iris
+            k.sphere(0.21, (ex, ey + 0.12, ez), "#0c0806", scale=(1, 0.5, 1.05), rough=0.15)       # pupil
+            k.sphere(0.075, (ex - sx * 0.08, ey + 0.2, ez + 0.13), "#ffffff", rough=0.1)           # catch-light
+        else:
+            k.sphere(0.37, (ex, ey + 0.02, ez), fur, scale=(1, 0.55, 1.05), rough=0.8)             # lid
+            k.box((0.6, 0.06, 0.07), (ex, ey + 0.22, ez - 0.03), "#2a1d12", rot=(0, sx * -8, 0))   # lash line
+    # very long ears, a little apart, black tips, pink insides
+    for sx in (-1, 1):
+        rot = (math.radians(-6), math.radians(sx * 12), 0)
+        for o in (k.sphere(1.0, (sx * 0.62, 0.05, 7.55), fur, scale=(0.36, 0.16, 1.85), rough=0.8),
+                  k.sphere(1.0, (sx * 0.62, 0.17, 7.45), pink, scale=(0.22, 0.08, 1.45), rough=0.6),
+                  k.sphere(1.0, (sx * 0.95, 0.03, 9.0), tip, scale=(0.3, 0.16, 0.55), rough=0.8)):
+            o.rotation_euler = rot
+
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -267,6 +310,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
     elif style == "frita":                           # "frita" or "frita:cracked"
         frita(k, cracked=(arg == "cracked"))
+    elif style == "hare":                            # "hare" or "hare:blink"
+        hare(k, blink=(arg == "blink"))
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc

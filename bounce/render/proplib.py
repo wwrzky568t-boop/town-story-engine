@@ -640,12 +640,57 @@ def pepper_cloud(k):
               "#111827", rot=(rng.uniform(0, 90), rng.uniform(0, 90), 0), rough=0.9, bevel=0.0)
 
 
+def _lettuce(k, leaf, dark):
+    rng = random.Random(5)
+    k.sphere(0.42, (0, 0, 0.45), dark, scale=(1, 1, 0.9), rough=0.7)                        # heart
+    for i in range(9):                                                                      # floppy leaves
+        a = 2 * math.pi * i / 9 + rng.uniform(-0.2, 0.2)
+        o = k.sphere(0.42, (math.cos(a) * 0.36, math.sin(a) * 0.36, 0.42 + rng.uniform(-0.05, 0.12)), leaf,
+                     scale=(1.05, 0.35, 0.95), rough=0.65)
+        o.rotation_euler = (math.radians(rng.uniform(-25, 25)), 0, a + math.pi / 2)
+
+
+def lettuce(k):
+    """One floppy head of lettuce, ~1 stud wide (held in a hand)."""
+    _lettuce(k, "#86d957", "#4fa83a")
+
+
+def lettuce_gold(k):
+    """The mayor's golden lettuce: shiny and glowing a little."""
+    _lettuce(k, "#facc15", "#d4a20b")
+    k.sphere(0.12, (0.3, 0.3, 0.95), "#fff7cc", emit=4.0)
+
+
+def carrot_cake(k):
+    """A round orange carrot cake with white frosting and little carrots on top."""
+    k.cyl(1.25, 0.1, (0, 0, 0.05), "#f8fafc", rough=0.4)                                     # plate
+    k.cyl(1.0, 0.9, (0, 0, 0.55), "#c9772e", rough=0.7)                                      # cake
+    k.cyl(1.03, 0.16, (0, 0, 1.06), "#fffaf0", rough=0.5)                                    # frosting
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        x, y = math.cos(a) * 0.62, math.sin(a) * 0.62
+        k.cyl(0.09, 0.34, (x, y, 1.27), "#f97316", r2=0.02, rough=0.5)                       # carrot
+        k.box((0.05, 0.05, 0.16), (x, y, 1.48), "#22c55e", bevel=0.0)                         # carrot top
+
+
+def crown(k):
+    """A gold crown with red gems, ~1.3 wide (sits on a head)."""
+    gold = "#fbbf24"
+    k.cyl(0.62, 0.32, (0, 0, 0.16), gold, rough=0.25)
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        k.box((0.32, 0.12, 0.42), (math.cos(a) * 0.58, math.sin(a) * 0.58, 0.5), gold, rot=(0, 0, math.degrees(a) + 90),
+              rough=0.25, bevel=0.03)
+        k.sphere(0.07, (math.cos(a) * 0.58, math.sin(a) * 0.58, 0.76), "#fde68a", emit=2.0)
+        k.sphere(0.08, (math.cos(a + 0.52) * 0.64, math.sin(a + 0.52) * 0.64, 0.18), "#dc2626", rough=0.2)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake pepper_cloud").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake pepper_cloud lettuce lettuce_gold carrot_cake crown").split()}
 
 
 def build(name, parent=None):

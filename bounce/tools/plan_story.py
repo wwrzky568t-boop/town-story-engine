@@ -21,7 +21,8 @@ plan.json
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
      "bus": "w2",               a school bus passes behind (school_front)
      "sfx": [["sparkle", "w5", 0.5]],
-     "look": "hall_night"}      optional look override
+     "look": "hall_night",      optional look override
+     "flash": [["w5", 0.9]]}    screen flash on a word (peak 0-1, optional colour as a 3rd value)
   ]
 }
 
@@ -847,6 +848,8 @@ def build_beat(plan, i):
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
     for name, tt, g in b.get("sfx", []):
         S.effect(at(tt), "sfx", name=name, gain=g)
+    for fl in b.get("flash", []):                    # screen flash: [["w3", 0.9]] or [["w3", 0.9, "#ff3030"]]
+        S.effect(at(fl[0]), "flash", color=fl[2] if len(fl) > 2 else "#ffffff", half=3.0, peak=fl[1], frames=12)
     # shots
     group = list(actors.values())
     if b.get("shots"):

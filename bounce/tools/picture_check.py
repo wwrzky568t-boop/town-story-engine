@@ -42,6 +42,8 @@ def _evidence(b):
             ev.add("held:" + d.get("item", "camera"))
         if d.get("face"):
             ev.add("face:" + d["face"])
+        if v == "pose" and isinstance(d.get("pose"), str):
+            ev.add("pose:" + d["pose"])
         if v == "sit" and str(d.get("on", "")).startswith("swing"):
             ev.update({"verb:swing", "prop:swing"})
         if v == "sleep":

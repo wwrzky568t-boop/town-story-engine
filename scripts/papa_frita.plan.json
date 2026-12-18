@@ -1,0 +1,3336 @@
+{
+ "cast": {
+  "me": "jax",
+  "sis": "lily",
+  "teacher": "teacher",
+  "mia": "mia",
+  "theo": "theo",
+  "zoe": "zoe",
+  "ben": "ben",
+  "kai": "kai",
+  "nora": "nora"
+ },
+ "key_words": [
+  "papa",
+  "frita",
+  "except",
+  "me",
+  "knees",
+  "sink",
+  "night",
+  "bigger",
+  "sister",
+  "bow",
+  "cracked",
+  "popped",
+  "worships"
+ ],
+ "beats": [
+  {
+   "text": "In this town, everyone worships Papa Frita.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -13.82085500087199,
+     -2.5447862497820024,
+     -104
+    ],
+    "theo": [
+     13.82085500087199,
+     -2.5447862497820024,
+     104
+    ],
+    "zoe": [
+     -6.823529411764706,
+     6.794117647058823,
+     -152
+    ],
+    "ben": [
+     6.823529411764706,
+     6.794117647058823,
+     152
+    ],
+    "kai": [
+     -14.571635906556756,
+     6.385890520573243,
+     -130
+    ],
+    "nora": [
+     14.571635906556756,
+     6.385890520573243,
+     130
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "run",
+     "to": [
+      -8,
+      -4
+     ],
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "run",
+     "to": [
+      8,
+      -4
+     ],
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "run",
+     "to": [
+      -4,
+      1.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "run",
+     "to": [
+      4,
+      1.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "run",
+     "to": [
+      -10,
+      2.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "run",
+     "to": [
+      10,
+      2.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -6,
+      0
+     ],
+     "scale": 1.3,
+     "z_keys": [
+      [
+       0,
+       9
+      ],
+      [
+       "w2",
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.7
+    ],
+    [
+     "thud",
+     "w2",
+     1.0
+    ],
+    [
+     "sparkle",
+     "w4",
+     0.5
+    ]
+   ],
+   "flash": [
+    [
+     "w2",
+     0.35
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "fritabox",
+     "pos": [
+      0,
+      -6,
+      4
+     ],
+     "size": [
+      7,
+      4,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fritabox",
+     "size": "wide",
+     "height": "ground",
+     "az": 10,
+     "kick": "w2"
+    },
+    {
+     "at": "w4",
+     "on": "prop:fritabox",
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Except me.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -8,
+     -4,
+     -104
+    ],
+    "theo": [
+     8,
+     -4,
+     104
+    ],
+    "zoe": [
+     -4,
+     1.5,
+     -152
+    ],
+    "ben": [
+     4,
+     1.5,
+     152
+    ],
+    "kai": [
+     -10,
+     2.5,
+     -130
+    ],
+    "nora": [
+     10,
+     2.5,
+     130
+    ],
+    "me": [
+     0,
+     4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "hips",
+     "face": "angry",
+     "at": 0
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -6,
+      0
+     ],
+     "scale": 1.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w1",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "punch": "w1"
+    }
+   ]
+  },
+  {
+   "text": "My knees won't bend. Ever.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -8,
+     -4,
+     -104
+    ],
+    "theo": [
+     8,
+     -4,
+     104
+    ],
+    "zoe": [
+     -4,
+     1.5,
+     -152
+    ],
+    "ben": [
+     4,
+     1.5,
+     152
+    ],
+    "kai": [
+     -10,
+     2.5,
+     -130
+    ],
+    "nora": [
+     10,
+     2.5,
+     130
+    ],
+    "me": [
+     0,
+     4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "strain",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "neutral",
+     "face": "sad",
+     "at": "w4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -6,
+      0
+     ],
+     "scale": 1.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w3",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "wide",
+     "height": "ground",
+     "az": 30
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "punch": "w4"
+    }
+   ]
+  },
+  {
+   "text": "Kids bow to him at breakfast.",
+   "set": "dining_room",
+   "place": {
+    "mia": [
+     -8,
+     -10,
+     0
+    ],
+    "theo": [
+     0,
+     -10,
+     0
+    ],
+    "zoe": [
+     8,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "sit",
+     "on": "chair1",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "on": "chair3",
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "sit",
+     "on": "chair5",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w1",
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "cereal_bowl",
+     "name": "breakfast",
+     "on": "dining_table",
+     "x": -8
+    },
+    {
+     "prop": "cereal_bowl",
+     "name": "breakfast",
+     "on": "dining_table",
+     "x": 0
+    },
+    {
+     "prop": "cereal_bowl",
+     "name": "breakfast",
+     "on": "dining_table",
+     "x": 8
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      11,
+      -1,
+      90
+     ],
+     "scale": 1.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "fritabk",
+     "pos": [
+      11,
+      -1,
+      3
+     ],
+     "size": [
+      5,
+      3,
+      6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "theo",
+      "zoe"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": [
+      "zoe",
+      "prop:fritabk"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 35
+    }
+   ]
+  },
+  {
+   "text": "My teacher bowed so low she fell.",
+   "set": "school_hall",
+   "place": {
+    "teacher": [
+     -1,
+     0.5,
+     -94
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "pose",
+     "pose": "kneel",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "teacher",
+     "do": "fall",
+     "face": "shock",
+     "at": "w6"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      6,
+      0,
+      90
+     ],
+     "scale": 1.0
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "frames": [
+    {
+     "name": "fritah",
+     "pos": [
+      6,
+      0,
+      3
+     ],
+     "size": [
+      5,
+      3,
+      6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "teacher",
+      "prop:fritah"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "teacher",
+     "size": "medium",
+     "height": "ground",
+     "az": -60,
+     "kick": "w6"
+    }
+   ]
+  },
+  {
+   "text": "Kids who stop bowing sink into the ground.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -8,
+     -4,
+     -104
+    ],
+    "theo": [
+     8,
+     -4,
+     104
+    ],
+    "zoe": [
+     -4,
+     1.5,
+     -152
+    ],
+    "ben": [
+     4,
+     1.5,
+     152
+    ],
+    "kai": [
+     -10,
+     2.5,
+     -130
+    ],
+    "nora": [
+     10,
+     2.5,
+     130
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "neutral",
+     "face": "smug",
+     "at": "w2"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "scream",
+     "at": "w4"
+    },
+    {
+     "who": "ben",
+     "do": "sink",
+     "to": 5.5,
+     "dur": 0.9,
+     "at": "w4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -6,
+      0
+     ],
+     "scale": 1.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w4",
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    },
+    {
+     "at": "w4",
+     "on": "ben",
+     "size": "medium",
+     "height": "high",
+     "az": 50,
+     "punch": "w4"
+    }
+   ]
+  },
+  {
+   "text": "Papa Frita needs every single one of us.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -8,
+     -4,
+     -104
+    ],
+    "theo": [
+     8,
+     -4,
+     104
+    ],
+    "zoe": [
+     -4,
+     1.5,
+     -152
+    ],
+    "ben": [
+     4,
+     1.5,
+     152
+    ],
+    "kai": [
+     -10,
+     2.5,
+     -130
+    ],
+    "nora": [
+     10,
+     2.5,
+     130
+    ],
+    "me": [
+     0,
+     4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -6,
+      0
+     ],
+     "scale": 1.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "fritaface",
+     "pos": [
+      0,
+      -5,
+      5.4
+     ],
+     "size": [
+      3.5,
+      2.5,
+      3.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fritaface",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push"
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Then one night, the streetlights flickered.",
+   "set": "frita_town",
+   "place": {
+    "me": [
+     -4,
+     2,
+     147
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "look",
+     "turn": -30,
+     "at": "w4"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "w4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -6,
+      0
+     ],
+     "scale": 1.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "ui_glitch",
+     "w5",
+     0.5
+    ]
+   ],
+   "flash": [
+    [
+     "w5",
+     0.5,
+     "#000000"
+    ],
+    [
+     "w5+0.25",
+     0.4,
+     "#000000"
+    ]
+   ],
+   "frames": [
+    {
+     "name": "lamp",
+     "pos": [
+      -13,
+      -12,
+      8.4
+     ],
+     "size": [
+      2,
+      2,
+      3
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "wide",
+     "height": "ground",
+     "az": 20
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "close",
+     "height": "ground",
+     "az": 10,
+     "punch": "w5"
+    }
+   ]
+  },
+  {
+   "text": "Papa Frita started to grow. Bigger. Bigger.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     3,
+     5,
+     169
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 1.3,
+     "scale_keys": [
+      [
+       "w2",
+       1.0
+      ],
+      [
+       "w4",
+       1.8
+      ],
+      [
+       "w5",
+       2.7
+      ],
+      [
+       "w6",
+       3.6
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w3",
+     0.7
+    ],
+    [
+     "thud",
+     "w5",
+     0.8
+    ],
+    [
+     "thud",
+     "w6",
+     1.0
+    ]
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "grow",
+     "pos": [
+      0,
+      -11,
+      5
+     ],
+     "size": [
+      7,
+      5,
+      10
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:grow",
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "kick": "w5"
+    },
+    {
+     "at": "w5",
+     "on": "prop:giant",
+     "size": "medium",
+     "height": "ground",
+     "az": 25,
+     "kick": "w6"
+    }
+   ]
+  },
+  {
+   "text": "Everyone dropped to their knees.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     5.5,
+     5,
+     120
+    ],
+    "sis": [
+     2,
+     3,
+     172
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "pose": "kneel",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w1",
+     0.9
+    ]
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "gface",
+     "pos": [
+      0,
+      -7.039999999999999,
+      14.76
+     ],
+     "size": [
+      12.96,
+      9.0,
+      9.360000000000001
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:giant",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "kick": "w1"
+    }
+   ]
+  },
+  {
+   "text": "Even my little sister.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     5.5,
+     5,
+     120
+    ],
+    "sis": [
+     2,
+     3,
+     172
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "pose": "bow",
+     "face": "sleep",
+     "at": 0,
+     "keep": true
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "gface",
+     "pos": [
+      0,
+      -7.039999999999999,
+      14.76
+     ],
+     "size": [
+      12.96,
+      9.0,
+      9.360000000000001
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sis",
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "text": "She started sinking.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     5.5,
+     5,
+     120
+    ],
+    "sis": [
+     2,
+     3,
+     172
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "pose": "bow",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "sink",
+     "to": 1.4,
+     "dur": 0.8,
+     "at": "w1"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "face": "scared",
+     "at": "w2"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "gface",
+     "pos": [
+      0,
+      -7.039999999999999,
+      14.76
+     ],
+     "size": [
+      12.96,
+      9.0,
+      9.360000000000001
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w1",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sis",
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "punch": "w2"
+    }
+   ]
+  },
+  {
+   "text": "I grabbed her hand. I pulled.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     5.5,
+     5,
+     120
+    ],
+    "sis": [
+     2,
+     3,
+     -62,
+     1.4
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "scream",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "walk",
+     "to": [
+      3.9,
+      4.0
+     ],
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 38,
+      "head.nod": 16,
+      "rarm.swing": 80,
+      "larm.swing": 70,
+      "rarm.raise": 6,
+      "larm.raise": 6
+     },
+     "face": "worried",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": -14,
+      "head.nod": -6,
+      "rarm.swing": 70,
+      "larm.swing": 65
+     },
+     "face": "angry",
+     "at": "w5",
+     "keep": true
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "gface",
+     "pos": [
+      0,
+      -7.039999999999999,
+      14.76
+     ],
+     "size": [
+      12.96,
+      9.0,
+      9.360000000000001
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w1",
+     0.6
+    ]
+   ],
+   "contacts": [
+    [
+     "me",
+     "sis",
+     "w1",
+     "end"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sis",
+     "size": "medium",
+     "height": "chest",
+     "az": 60
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": -40,
+     "punch": "w5"
+    }
+   ]
+  },
+  {
+   "text": "She kept sinking.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     3.9,
+     4.0,
+     118
+    ],
+    "sis": [
+     2,
+     3,
+     -62,
+     1.4
+    ]
+   },
+   "contacts": [
+    [
+     "me",
+     "sis",
+     0,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "cry",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "sink",
+     "to": 3.0,
+     "dur": 0.7,
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": -14,
+      "head.nod": -6,
+      "rarm.swing": 70,
+      "larm.swing": 65
+     },
+     "face": "scream",
+     "at": 0,
+     "keep": true
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "gface",
+     "pos": [
+      0,
+      -7.039999999999999,
+      14.76
+     ],
+     "size": [
+      12.96,
+      9.0,
+      9.360000000000001
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w1",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sis",
+     "size": "medium",
+     "height": "high",
+     "az": -70,
+     "kick": "w2"
+    }
+   ]
+  },
+  {
+   "text": "Papa Frita turned to me.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     5.5,
+     5.5,
+     162
+    ],
+    "sis": [
+     2,
+     3,
+     172,
+     3.0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "cry",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "scared",
+     "at": "w3"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6,
+     "walk": [
+      [
+       "w2",
+       0.9,
+       -10.0
+      ]
+     ],
+     "speed": 2.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "gface",
+     "pos": [
+      0,
+      -7.039999999999999,
+      14.76
+     ],
+     "size": [
+      12.96,
+      9.0,
+      9.360000000000001
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w2",
+     0.9
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gface",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "move": "push"
+    },
+    {
+     "at": "w3",
+     "on": "me",
+     "size": "close",
+     "height": "ground",
+     "az": -15,
+     "punch": "w4"
+    }
+   ]
+  },
+  {
+   "text": "\"Bow,\" he whispered.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     5.5,
+     5.5,
+     162
+    ],
+    "sis": [
+     2,
+     3,
+     172,
+     3.0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "cry",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "scared",
+     "at": 0
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6,
+     "pecks": [
+      "w1"
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "gface",
+     "pos": [
+      0,
+      -7.039999999999999,
+      14.76
+     ],
+     "size": [
+      12.96,
+      9.0,
+      9.360000000000001
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gface",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "text": "I tried. My knees won't bend.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     5.5,
+     5.5,
+     162
+    ],
+    "sis": [
+     2,
+     3,
+     172,
+     3.0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "cry",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "strain",
+     "face": "angry",
+     "at": "w1",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "scream",
+     "at": "w4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "gface",
+     "pos": [
+      0,
+      -7.039999999999999,
+      14.76
+     ],
+     "size": [
+      12.96,
+      9.0,
+      9.360000000000001
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w5",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "high",
+     "az": 25
+    },
+    {
+     "at": "w3",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": -40,
+     "punch": "w5"
+    }
+   ]
+  },
+  {
+   "text": "His smile cracked.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     5.5,
+     5.5,
+     162
+    ],
+    "sis": [
+     2,
+     3,
+     172,
+     3.0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita",
+     "style": "frita",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6,
+     "hide": "w2"
+    },
+    {
+     "id": "frita2",
+     "style": "frita:cracked",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6,
+     "show": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "gface",
+     "pos": [
+      0,
+      -7.039999999999999,
+      14.76
+     ],
+     "size": [
+      12.96,
+      9.0,
+      9.360000000000001
+     ]
+    }
+   ],
+   "flash": [
+    [
+     "w2",
+     0.7,
+     "#ff2020"
+    ]
+   ],
+   "sfx": [
+    [
+     "metal_heavy",
+     "w2",
+     1.0
+    ],
+    [
+     "ui_glitch",
+     "w2",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gface",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "kick": "w2"
+    }
+   ]
+  },
+  {
+   "text": "He needed every single one. He shrank. And popped.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     5.5,
+     5.5,
+     162
+    ],
+    "sis": [
+     2,
+     3,
+     172,
+     3.0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "strain",
+     "face": "angry",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w8"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "frita2",
+     "style": "frita:cracked",
+     "at": [
+      0,
+      -11,
+      0
+     ],
+     "scale": 3.6,
+     "scale_keys": [
+      [
+       "w5",
+       1.0
+      ],
+      [
+       "w6+0.3",
+       0.35
+      ],
+      [
+       "w8",
+       0.3
+      ],
+      [
+       "w8+0.12",
+       0.01
+      ]
+     ],
+     "hide": "w8+0.15"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      0,
+      -11,
+      11
+     ],
+     "size": [
+      14,
+      8,
+      22
+     ]
+    },
+    {
+     "name": "gface",
+     "pos": [
+      0,
+      -7.039999999999999,
+      14.76
+     ],
+     "size": [
+      12.96,
+      9.0,
+      9.360000000000001
+     ]
+    }
+   ],
+   "flash": [
+    [
+     "w8",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "ui_scratch",
+     "w5",
+     0.7
+    ],
+    [
+     "ui_pop",
+     "w8",
+     1.0
+    ],
+    [
+     "metal_heavy",
+     "w8",
+     1.0
+    ],
+    [
+     "thud",
+     "w8",
+     1.0
+    ]
+   ],
+   "not_shown": {
+    "popped": "Papa Frita (a creature) shrinks to nothing in a white flash and a pop sound"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:giant",
+     "size": "medium",
+     "height": "ground",
+     "az": 10
+    },
+    {
+     "at": "w5",
+     "on": "prop:giant",
+     "size": "medium",
+     "height": "ground",
+     "az": -25,
+     "kick": "w8"
+    }
+   ]
+  },
+  {
+   "text": "My sister flew out of the ground.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -10,
+     -4,
+     -125
+    ],
+    "theo": [
+     10,
+     -5,
+     121
+    ],
+    "zoe": [
+     -6,
+     0,
+     -151
+    ],
+    "ben": [
+     -12,
+     2,
+     -137
+    ],
+    "kai": [
+     13,
+     0,
+     130
+    ],
+    "nora": [
+     4.5,
+     -2.5,
+     152
+    ],
+    "me": [
+     5.5,
+     5.5,
+     162
+    ],
+    "sis": [
+     2,
+     3,
+     172,
+     3.0
+    ]
+   },
+   "not_shown": {
+    "flew": "she shoots up out of the ground with the pop verb (fast rise + hop + dust)"
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "kneel",
+     "at": 0,
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pop",
+     "at": "w2"
+    },
+    {
+     "who": "sis",
+     "do": "face",
+     "face": "joy",
+     "at": "w3"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sis",
+     "size": "medium",
+     "height": "ground",
+     "az": -20,
+     "kick": "w2"
+    }
+   ]
+  },
+  {
+   "text": "Now, in this town, everyone worships me.",
+   "set": "frita_town",
+   "place": {
+    "mia": [
+     -8,
+     -1,
+     -69
+    ],
+    "theo": [
+     8,
+     -1,
+     69
+    ],
+    "zoe": [
+     -5,
+     -5,
+     -36
+    ],
+    "ben": [
+     5,
+     -5,
+     36
+    ],
+    "kai": [
+     -10,
+     4,
+     -101
+    ],
+    "nora": [
+     10,
+     4,
+     101
+    ],
+    "sis": [
+     0,
+     -6,
+     0
+    ],
+    "me": [
+     0,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "sis",
+     "do": "pose",
+     "pose": "bow",
+     "at": "w4",
+     "keep": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "smug",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w6",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "move": "push"
+    }
+   ]
+  }
+ ]
+}

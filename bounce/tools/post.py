@@ -44,6 +44,7 @@ STYLES = {
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf"), (700, 100))] + TITLE_FONTS
 STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 960, stroke=5.0 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
+STYLES["word_key"] = dict(STYLES["word"], cap=46.0 / 540, stroke=6.0 / 540, color=(236, 255, 60))   # key words
 _font_cache = {}
 
 

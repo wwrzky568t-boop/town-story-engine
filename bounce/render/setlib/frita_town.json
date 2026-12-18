@@ -1,0 +1,10 @@
+{
+  "use": "a small cosy town square at night: colourful two-storey townhouses with lit windows, shutters and flower boxes on every side, cobbled plaza, warm streetlamps (look night by default; dusk / day work)",
+  "look": "night",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-14, -12, 14, 14],
+  "regions": [[[-31, -35, 31, 35], "concrete"]],
+  "lanes": [[-22, 16, 22, 16], [-22, -15, 22, -15]],
+  "spots": [[-12, -6, 30], [12, -5, -30], [-10, 12, 160], [11, 13, 200]]
+}

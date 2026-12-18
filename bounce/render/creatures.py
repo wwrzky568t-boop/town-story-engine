@@ -8,6 +8,8 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   queen       the Cootie Queen: crowned, angry face, purple-spotted, big wings; use scale 3.5-4.5
   dog         a friendly brown dog with floppy ears and a red collar (scale 0.8)
   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
+  frita       Papa Frita: a happy orange egg mascot with a green sprout, big eyes, a red-and-white striped band and
+              teal shoes ("frita:cracked" = the cracked-smile, red-eyed version for the scary turn). ~5.9 tall at 1.
 
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
 Used through the turkey/creature system: plan beat "turkeys": [{"id": "q", "style": "queen", "scale": 4, ...}].
@@ -16,7 +18,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "frita")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -194,6 +196,57 @@ def gatekeeper(k, pose="down", red=False):
             piv.rotation_euler = (math.radians(6), math.radians(sx * 6), 0)
 
 
+def frita(k, cracked=False):
+    """Papa Frita (2026-12-18): an orange egg mascot, kid-sized (~5.9 tall at scale 1). Faces +y. The cracked
+    version has angry brows, red glowing pupils, a jagged grin and dark cracks over the shell."""
+    skin, dark = "#ec8f2c", "#7a3d0e"
+    k.sphere(1.0, (0, 0, 3.4), skin, scale=(1.45, 1.3, 1.9), rough=0.45)                      # egg body
+    # sprout
+    k.cyl(0.09, 0.7, (0, 0, 5.55), "#3fae2a", rough=0.5)
+    for sx in (-1, 1):
+        leaf = k.sphere(0.42, (sx * 0.33, 0, 5.95), "#58d93a", scale=(1.0, 0.35, 0.55), rough=0.45)
+        leaf.rotation_euler = (0, math.radians(sx * -28), 0)
+    # eyes: big whites, brown iris (red + glowing when cracked), black pupil, catch-light
+    iris = "#c81e1e" if cracked else "#8a2d12"
+    for sx in (-1, 1):
+        k.sphere(0.44, (sx * 0.5, 1.02, 4.2), "#ffffff", scale=(1, 0.55, 1.15), rough=0.3)
+        k.sphere(0.27, (sx * 0.46, 1.22, 4.12), iris, scale=(1, 0.5, 1), rough=0.2, emit=2.5 if cracked else 0.0)
+        k.sphere(0.14, (sx * 0.45, 1.31, 4.1), "#120806", scale=(1, 0.5, 1), rough=0.2)
+        k.sphere(0.07, (sx * 0.4, 1.36, 4.24), "#ffffff", rough=0.2)
+        k.box((0.6, 0.16, 0.16), (sx * 0.52, 1.1, 4.8 if not cracked else 4.68), "#6b2a0c",
+              rot=(0, sx * (10 if not cracked else -28), 0), bevel=0.05)                           # brows
+        k.sphere(0.24, (sx * 0.95, 1.0, 3.55), "#ff7a7a", scale=(1, 0.35, 0.7), rough=0.6)      # cheeks
+    # mouth: wide open smile (dark), teeth on top, pink tongue
+    if not cracked:
+        k.sphere(0.5, (0, 1.15, 3.35), "#4a0d10", scale=(1.25, 0.35, 0.7), rough=0.5)
+        k.box((0.95, 0.14, 0.16), (0, 1.33, 3.62), "#ffffff", bevel=0.04)
+        k.sphere(0.28, (0, 1.3, 3.12), "#f0607a", scale=(1.2, 0.4, 0.6), rough=0.5)
+    else:                                                                    # jagged grin + cracks over the shell
+        k.sphere(0.5, (0, 1.15, 3.3), "#1a0405", scale=(1.45, 0.35, 0.6), rough=0.5)
+        for i, x in enumerate((-0.5, -0.25, 0.0, 0.25, 0.5)):
+            k.box((0.16, 0.14, 0.24), (x, 1.36, 3.55 if i % 2 == 0 else 3.08), "#fff7e0",
+                  rot=(0, 45, 0), bevel=0.02)
+        for (x, z, rz, L) in ((0.35, 4.75, 60, 0.7), (0.62, 4.45, -30, 0.55), (-0.85, 3.0, 70, 0.6),
+                              (-0.6, 2.7, -40, 0.5), (0.9, 2.95, 20, 0.5)):
+            k.box((L, 0.08, 0.07), (x, 1.12 if abs(x) < 0.7 else 0.95, z), "#2a0c02", rot=(0, rz, 0), bevel=0.0)
+    # striped band around the lower body (red / white / red / white / red)
+    for i, z in enumerate((2.05, 2.25, 2.45, 2.65, 2.85)):
+        u = (z - 3.4) / 1.9
+        rr = 1.0 * math.sqrt(max(0.0, 1 - u * u)) + 0.08
+        b = k.cyl(rr, 0.2, (0, 0, z), "#e0262b" if i % 2 == 0 else "#fbfbf7", rough=0.7)
+        b.scale = (1.45, 1.3, 1.0)
+    k.box((0.22, 0.12, 0.6), (0.5, 1.25, 1.95), "#e0262b", rot=(0, -8, 0), bevel=0.04)             # band tail
+    # legs + teal shoes
+    for sx in (-1, 1):
+        k.cyl(0.14, 1.35, (sx * 0.5, 0, 1.0), skin, rough=0.5)
+        k.box((0.62, 0.95, 0.42), (sx * 0.55, 0.18, 0.26), "#18b5b0", bevel=0.18)
+        k.box((0.66, 1.0, 0.12), (sx * 0.55, 0.18, 0.06), "#f5f5f5", bevel=0.04)
+    # arms out to the sides with white gloves
+    for sx in (-1, 1):
+        k.cyl(0.12, 1.3, (sx * 1.85, 0.1, 3.0), skin, rot=(0, sx * 65, 0), rough=0.5)
+        k.sphere(0.3, (sx * 2.45, 0.12, 2.7), "#ffffff", scale=(1, 0.8, 1.1), rough=0.4)
+
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -212,6 +265,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
         opts = arg.split(":") if arg else []
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
+    elif style == "frita":                           # "frita" or "frita:cracked"
+        frita(k, cracked=(arg == "cracked"))
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc

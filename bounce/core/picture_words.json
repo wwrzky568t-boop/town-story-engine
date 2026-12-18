@@ -995,6 +995,32 @@
     "verb:run",
     "prop:finish_ribbon"
    ]
+  },
+  {
+   "words": [
+    "frita"
+   ],
+   "need": [
+    "creature:frita"
+   ]
+  },
+  {
+   "words": [
+    "bow",
+    "bowed",
+    "bowing",
+    "bows",
+    "worship",
+    "worships",
+    "worshipped",
+    "kneel",
+    "knees"
+   ],
+   "need": [
+    "pose:bow",
+    "pose:kneel",
+    "pose:strain"
+   ]
   }
  ]
 }

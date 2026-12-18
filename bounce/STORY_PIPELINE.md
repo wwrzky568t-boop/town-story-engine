@@ -367,6 +367,23 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
 - **Cast**: `gary` (long grey beard) and `pizza_guy` (red cap, beard).
 - **Test**: `python bounce/run.py bounce/scenes/gktest.py ...` renders the Gatekeeper.
 
+### Papa Frita kit (2026-12-18)
+
+Built for "Everyone Worships FRITA" (plan: `scripts/papa_frita.plan.json`).
+- **Creature** `frita` (an orange egg mascot: green sprout, big eyes, red-and-white striped band, teal shoes, ~5.9
+  studs tall at scale 1) and `frita:cracked` (angry brows, red glowing eyes, jagged grin, cracks). Swap the two with
+  `show`/`hide` at the same spot. `scale_keys` grow him into a giant (scale 3.6 is about 21 studs) and shrink him
+  to nothing (pop). Test: `python bounce/run.py bounce/scenes/fritatest.py --fps 24 --sheet-only`.
+- **Poses** `bow` (worship bow, arms forward), `kneel` (deeper), `strain` (trying and failing to bow).
+  `picture_words` now asks for one of them on bow / bowed / worship / knees, and for the creature on "frita".
+- **Set** `frita_town`: a cosy town square at night. Colourful two-storey townhouses with lit windows, shutters and
+  flower boxes on every side, a cobbled plaza and warm streetlamps with real lights. The default look is night.
+- **Plan keys:** `"flash": [["w5", 0.9]]` or `[["w5", 0.7, "#ff2020"]]` (a screen flash; flashes from the bake now
+  reach the final frames). Top-level `"key_words": [...]`: those caption words show bigger and yellow.
+- **Music:** `python audio_tools/dark_bed.py <clip> --dur 36 --build 13 --heart 19 --drop 28.6 31.95` writes a dark,
+  building instrumental to `audio/music.wav`: a drone, music-box notes, a pulse, heartbeats that speed up, and
+  silence for the drop.
+
 ## 4. Render
 
 ```

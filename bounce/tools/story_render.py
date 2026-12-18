@@ -72,7 +72,7 @@ os.makedirs(fdir, exist_ok=True)
 for f in glob.glob(os.path.join(fdir, "*.png")):
     os.remove(f)
 import foley  # noqa: E402
-sfx, pairs, amb = [], [], []
+sfx, pairs, amb, flashes = [], [], [], []
 prev_set = None
 for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
     f0, f1 = story.frames_of(t0, t1)
@@ -91,6 +91,8 @@ for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
     for e in bake.get("effects", []):
         if e["kind"] == "sfx":
             sfx.append([round(base + e["t"], 3), e["name"], e.get("gain", 1.0), e.get("dur")])
+        elif e["kind"] == "flash":                 # screen flashes are burned in with the captions (post.py)
+            flashes.append(dict(e, t=round(base + e["t"], 3)))
 if args.grade != "none":
     import grade
     grade.grade_files(pairs, args.grade)
@@ -108,14 +110,16 @@ cp = os.path.join(clip, "captions.json")       # a dub (tools/dub.py): staging k
 if os.path.exists(cp):                         # show the spoken language
     c = json.load(open(cp, encoding="utf8"))
     words, times = c["words"], c["times"]
+_pp = os.path.join(clip, "plan.json")           # plan "key_words": these words show bigger and yellow
+_keys = {k.lower() for k in json.load(open(_pp, encoding="utf8")).get("key_words", [])} if os.path.exists(_pp) else set()
 caps = []
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
     text = w.strip('".,!?;:¿¡').lower()
     if text:
-        caps.append([t0, t1, text, "word"])
-data = dict(fps=FPS, captions=caps, effects=[])
+        caps.append([t0, t1, text, "word_key" if text in _keys else "word"])
+data = dict(fps=FPS, captions=caps, effects=flashes)
 post.captions(fdir, data)
 
 # ------------------------------------------------------------------ 4. audio + encode

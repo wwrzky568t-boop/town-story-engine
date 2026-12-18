@@ -30,7 +30,7 @@ plan.json
 "at": "wN" = start of the beat's N-th word (0-based), "wN+0.3" / "wN-0.2" offsets, or seconds from the beat start.
 Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face, direction), fall_back,
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
-help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
+help_up (target), jump (dx, dy, height), hop, sneeze (wind-up, then CHOO at "at"; "poof": true skips the recovery), pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
@@ -557,6 +557,18 @@ def build_beat(plan, i):
             W.turn(a, t, d.get("yaw", 0.0), scene=S)
         elif verb == "alive":
             SI.hold(a, t, at(d["until"]) if "until" in d else dur, kind="alive")
+        elif verb == "sneeze":                       # "ah... ah..." head back, then CHOO at t: snap forward + spray
+            A.pose(a, t - 0.6, {"head.nod": -30, "torso.pitch": -14, "arms.swing": (38, 38), "arms.raise": (14, 14)},
+                   dur=0.5, face=d.get("windup_face", "pain"))
+            A.pose(a, t, {"head.nod": 32, "torso.pitch": 26, "arms.swing": (24, 24), "arms.raise": (6, 6)}, dur=0.1,
+                   face="scream")
+            if not d.get("poof"):
+                A.pose(a, t + 0.45, "neutral", dur=0.3, face=d.get("face", "dizzy"))
+            yw = math.radians(a.value("root.yaw", t))
+            px, py = a.value("root.x", t) - math.sin(yw) * 1.6, a.value("root.y", t) + math.cos(yw) * 1.6
+            S.effect(t, "dust", pos=(px, py, 4.0), n=10, spread=1.6)
+            S.effect(t, "sfx", name="whoosh", gain=0.55)
+            reactions.append((t, a))
         elif verb == "turkey":                       # the person poofs into turkey `id` (its show time = t)
             a.show(t, False)
             S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=4, area=1.2)

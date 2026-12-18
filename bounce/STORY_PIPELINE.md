@@ -455,3 +455,19 @@ settings.json, e.g. edge `es-MX-JorgeNeural`; dubs also need `pip install faster
 
 Captions come from `captions.json` (the spoken language); `timings.json` keeps the source words so every `wN` still
 lands in its beat. Spanish runs ~15 % longer than English: expect the 1.25x speed cap.
+
+### Bless You additions (2026-12-18)
+
+- **Verb `sneeze`:** "ah... ah..." (head back, `windup_face`, 0.6 s before) then CHOO at `at` (head snaps forward,
+  spray of dust in front of the face, whoosh). `"poof": true` skips the recovery, for a `turkey` poof right after.
+- **Pigeon outfits:** creature style `pigeon:<extras>` keeps a piece of the person's look, several joined by `+`:
+  `sash`, `tophat` (the mayor), `cap` (mailman), `bowtie`, `party` (party hat), `bow`. Pigeons now have a green neck
+  band and a short tail instead of a wattle. Scale 0.8 reads well for a person who just poofed.
+- **Props:** `cake` (two-tier birthday cake, lit candles, pepper flecks; on a table or held), `pepper_cloud` (grey
+  haze full of black specks, centred ~2 studs up; give it a `path` to blow it at someone).
+- **Set `birthday_room`:** the dining room with a clear table (no Thanksgiving ham, pies or candles). Same seats and
+  table top. Seated people need 8 studs between them (chair1, chair3, chair5).
+- **Words:** cake/candles/birthday, pepper, blow, sneeze/achoo, mailman now need their picture; `pop` also accepts
+  `unturkey`.
+- **Gotcha:** `"until": "end"` is not a time (it resolves to the beat start, so the item never shows). Leave `until`
+  out to hold to the end of the beat.

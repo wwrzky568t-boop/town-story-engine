@@ -576,7 +576,8 @@
    ],
    "need": [
     "bug:antennae",
-    "verb:pop"
+    "verb:pop",
+    "verb:unturkey"
    ]
   },
   {
@@ -1021,6 +1022,72 @@
     "pose:bow",
     "pose:kneel",
     "pose:strain"
+   ]
+  },
+  {
+   "words": [
+    "cake",
+    "cakes",
+    "candle",
+    "candles"
+   ],
+   "need": [
+    "prop:cake",
+    "held:cake"
+   ]
+  },
+  {
+   "words": [
+    "pepper"
+   ],
+   "need": [
+    "prop:cake",
+    "prop:pepper_cloud",
+    "held:cake"
+   ]
+  },
+  {
+   "words": [
+    "sneeze",
+    "sneezed",
+    "sneezes",
+    "sneezing",
+    "achoo"
+   ],
+   "need": [
+    "verb:sneeze",
+    "creature:pigeon"
+   ]
+  },
+  {
+   "words": [
+    "blew",
+    "blow"
+   ],
+   "need": [
+    "prop:pepper_cloud",
+    "prop:cake",
+    "held:cake"
+   ]
+  },
+  {
+   "words": [
+    "birthday"
+   ],
+   "need": [
+    "prop:cake",
+    "held:cake"
+   ]
+  },
+  {
+   "words": [
+    "mailman",
+    "mail"
+   ],
+   "need": [
+    "prop:mailbag",
+    "held:mailbag",
+    "creature:pigeon:cap"
    ]
   }
  ]

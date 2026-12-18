@@ -606,12 +606,46 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+def cake(k):
+    """A two-tier birthday cake on a plate: pink frosting, sprinkles, five lit candles, black pepper flecks."""
+    k.cyl(1.25, 0.1, (0, 0, 0.05), "#f8fafc", rough=0.4)                                     # plate
+    k.cyl(1.0, 0.65, (0, 0, 0.43), "#f9a8d4", rough=0.6)                                     # bottom tier
+    k.cyl(1.04, 0.12, (0, 0, 0.78), "#fdf2f8", rough=0.5)                                    # frosting rim
+    k.cyl(0.68, 0.5, (0, 0, 1.08), "#fbcfe8", rough=0.6)                                     # top tier
+    k.cyl(0.71, 0.1, (0, 0, 1.36), "#fdf2f8", rough=0.5)
+    rng = random.Random(7)
+    cols = ("#ef4444", "#facc15", "#22c55e", "#3b82f6", "#a855f7")
+    for i in range(26):                                                                     # sprinkles
+        a, r = rng.uniform(0, 2 * math.pi), rng.uniform(0.75, 0.98)
+        k.box((0.1, 0.04, 0.04), (math.cos(a) * r, math.sin(a) * r, 0.82), cols[i % 5], rot=(0, 0, rng.uniform(0, 180)),
+              bevel=0.0)
+    for i in range(30):                                                                     # pepper flecks
+        a, r = rng.uniform(0, 2 * math.pi), rng.uniform(0.0, 0.62)
+        k.box((0.06, 0.06, 0.03), (math.cos(a) * r, math.sin(a) * r, 1.41), "#1f2937", bevel=0.0)
+    for i in range(5):                                                                      # candles + flames
+        a = 2 * math.pi * i / 5 + 0.3
+        x, y = math.cos(a) * 0.42, math.sin(a) * 0.42
+        k.cyl(0.06, 0.5, (x, y, 1.65), cols[i], rough=0.5)
+        k.sphere(0.09, (x, y, 1.98), "#fde047", scale=(1, 1, 1.7), emit=6.0)
+
+
+def pepper_cloud(k):
+    """A big puff of black pepper in the air (dark specks around a grey haze), centred ~2 studs up."""
+    rng = random.Random(11)
+    for i in range(9):                                                                      # grey haze puffs
+        k.sphere(rng.uniform(0.55, 0.95), (rng.uniform(-1.3, 1.3), rng.uniform(-0.8, 0.8), 2.0 + rng.uniform(-0.7, 0.7)),
+                 "#9ca3af", rough=0.95)
+    for i in range(70):                                                                     # pepper specks
+        k.box((0.13, 0.13, 0.13), (rng.uniform(-2.0, 2.0), rng.uniform(-1.3, 1.3), 2.0 + rng.uniform(-1.4, 1.4)),
+              "#111827", rot=(rng.uniform(0, 90), rng.uniform(0, 90), 0), rough=0.9, bevel=0.0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake pepper_cloud").split()}
 
 
 def build(name, parent=None):

@@ -716,6 +716,7 @@ def turkey(loc=(0, 0, 0), yaw=0.0, scale=1.0, style="turkey"):
     """Blocky Roblox-style turkey, faces +y at yaw 0, ~3.6 studs tall (a kid-sized character). Root empty."""
     root = bpy.data.objects.new("turkey", None)
     bpy.context.scene.collection.objects.link(root)
+    style, _, extra = str(style).partition(":")              # "pigeon:sash" / ":cap" / ":bowtie" / ":party" / ":bow"
     if style == "pigeon":                                   # grey pigeon: same build, no fan, pink feet
         brown, dark = mat("pg_body", "#8c94a3", 0.7), mat("pg_dark", "#5d6573", 0.7)
     else:
@@ -728,7 +729,11 @@ def turkey(loc=(0, 0, 0), yaw=0.0, scale=1.0, style="turkey"):
     B.box((0, 0.95, 2.75), (0.7, 0.7, 1.2), brown)                 # neck
     B.box((0, 1.1, 3.45), (0.85, 0.85, 0.8), dark)                 # head
     B.box((0, 1.65, 3.4), (0.3, 0.45, 0.25), orange)               # beak
-    B.box((0, 1.6, 3.05), (0.22, 0.2, 0.55), red)                  # wattle
+    if style != "pigeon":
+        B.box((0, 1.6, 3.05), (0.22, 0.2, 0.55), red)              # wattle
+    else:
+        B.box((0, 0.95, 2.75), (0.76, 0.76, 0.5), mat("pg_neck", "#3f8f7a", 0.35))   # shiny green neck band
+        B.box((0, -1.35, 1.6), (1.3, 0.8, 0.35), dark)                                # short tail
     for sx in (-1, 1):
         B.box((sx * 0.3, 1.5, 3.62), (0.2, 0.06, 0.2), white)      # eyes
         B.box((sx * 0.3, 1.53, 3.62), (0.1, 0.04, 0.12), blk)
@@ -743,6 +748,28 @@ def turkey(loc=(0, 0, 0), yaw=0.0, scale=1.0, style="turkey"):
         for j, c in enumerate((cols[k], dark)):
             B.box((cx * (1 - 0.18 * j), -1.15 - 0.05 * j, cz - (cz - 2.3) * 0.18 * j),
                   (0.75, 0.15, 2.2 - 0.6 * j), c, yaw=0)
+    ex = set(extra.split("+")) if extra else set()        # several at once: "pigeon:sash+tophat"
+    if "tophat" in ex:                                      # the mayor's black top hat with a teal band
+        B.box((0, 1.05, 3.92), (1.3, 1.3, 0.1), blk)
+        B.box((0, 1.05, 4.4), (0.85, 0.85, 0.9), blk)
+        B.box((0, 1.05, 4.08), (0.88, 0.88, 0.18), mat("pg_band", "#22d3ee", 0.4))
+    if "sash" in ex:                                     # the mayor's gold sash, shoulder to hip
+        B.box((0, 1.07, 1.8), (2.0, 0.18, 0.4), mat("pg_sash", "#facc15", 0.4), yaw=0)
+        B.box((0.35, 1.18, 1.85), (0.42, 0.1, 0.42), mat("pg_medal", "#f59e0b", 0.3), yaw=0)
+    if "cap" in ex:                                    # the mailman's blue cap
+        B.box((0, 1.1, 4.05), (1.0, 1.0, 0.4), mat("pg_cap", "#1d4ed8", 0.5))
+        B.box((0, 1.75, 3.9), (0.9, 0.6, 0.1), mat("pg_cap", "#1d4ed8", 0.5))
+    if "bowtie" in ex:                                 # Grandpa's black bow tie
+        for sx in (-1, 1):
+            B.box((sx * 0.22, 1.37, 2.55), (0.35, 0.12, 0.35), blk)
+        B.box((0, 1.42, 2.55), (0.14, 0.14, 0.14), blk)
+    if "party" in ex:                                  # birthday party hat (stack of shrinking boxes)
+        for j, c in enumerate(("#a855f7", "#facc15", "#a855f7", "#facc15")):
+            w = 0.62 - j * 0.14
+            B.box((0, 1.1, 3.95 + j * 0.2), (w, w, 0.22), mat("pg_party%d" % (j % 2), c, 0.5))
+    if "bow" in ex:                                    # a pink hair bow
+        for sx in (-1, 1):
+            B.box((sx * 0.25, 1.0, 3.98), (0.35, 0.15, 0.3), mat("pg_bow", "#ec4899", 0.5))
     for o in B.build():
         o.parent = root
     # tilt each fan feather outward

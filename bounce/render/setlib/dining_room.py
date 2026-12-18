@@ -9,6 +9,8 @@ import sets as S
 import sets_school as K
 from sets import Batch, mat, emit_mat, _noise_mat, plane, cutaway
 
+FEAST = True          # the Thanksgiving ham, pies and candles on the table (birthday_room sets this False)
+
 
 def build(rng, lk):
     X0, X1, Y0, Y1, H = -18.0, 18.0, -13.0, 11.0, 11.0
@@ -60,13 +62,14 @@ def build(rng, lk):
     for x in range(-8, 9, 4):
         for y in (-7.8, -4.2):
             T.cone((x, y, 3.06), 0.75, 0.75, 0.06, plate, sides=16)
-    ham, glaze = mat("ham", "#c9625a", 0.5), mat("ham_glaze", "#a8452e", 0.5)
-    T.cone((0, -6.0, 3.06), 1.4, 1.4, 0.08, gold, sides=20)                  # the ham (the last line)
-    T.cone((0, -6.0, 3.12), 1.1, 0.7, 1.1, ham, sides=12)
-    T.cone((0, -6.0, 4.2), 0.7, 0.2, 0.35, glaze, sides=12)
-    for x, c in ((-5.0, "#d97b29"), (5.0, "#7b3f1c"), (-2.5, "#f1c27d"), (2.6, "#7cb342")):   # pies, dishes
-        T.cone((x, -6.0, 3.06), 0.9, 0.9, 0.35, mat("dish%d" % int(x * 10), c, 0.5), sides=16)
-    for x in (-7.5, 7.5):                                                    # candles
+    if FEAST:                                                                # birthday_room leaves the feast off
+        ham, glaze = mat("ham", "#c9625a", 0.5), mat("ham_glaze", "#a8452e", 0.5)
+        T.cone((0, -6.0, 3.06), 1.4, 1.4, 0.08, gold, sides=20)              # the ham (the last line)
+        T.cone((0, -6.0, 3.12), 1.1, 0.7, 1.1, ham, sides=12)
+        T.cone((0, -6.0, 4.2), 0.7, 0.2, 0.35, glaze, sides=12)
+        for x, c in ((-5.0, "#d97b29"), (5.0, "#7b3f1c"), (-2.5, "#f1c27d"), (2.6, "#7cb342")):   # pies, dishes
+            T.cone((x, -6.0, 3.06), 0.9, 0.9, 0.35, mat("dish%d" % int(x * 10), c, 0.5), sides=16)
+    for x in ((-7.5, 7.5) if FEAST else ()):                                 # candles
         T.box((x, -6.0, 3.6), (0.25, 0.25, 1.1), mat("candle", "#fff3e0", 0.5))
         T.box((x, -6.0, 4.25), (0.15, 0.15, 0.25), emit_mat("flame", "#ffb347", 6.0))
     for x in range(-8, 9, 4):                                                # chairs on the far side

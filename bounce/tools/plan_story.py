@@ -30,7 +30,7 @@ plan.json
 "at": "wN" = start of the beat's N-th word (0-based), "wN+0.3" / "wN-0.2" offsets, or seconds from the beat start.
 Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face, direction), fall_back,
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
-help_up (target), jump (dx, dy, height), hop, sneeze (wind-up, then CHOO at "at"; "poof": true skips the recovery), pose (pose, face), look (turn, nod), nod, shock, wave (side),
+help_up (target), jump (dx, dy, height), launch (dx, dy, height, dur: flung into the sky), perch (height), hop, sneeze (wind-up, then CHOO at "at"; "poof": true skips the recovery), pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
@@ -148,6 +148,27 @@ def drop_from(a, s, e, h):
         return {"root.z": h * (1 - u * u)}
 
 
+def launch(a, s, dx=0.0, dy=0.0, height=16.0, dur=1.0, spin=900.0):
+    """Launched into the sky (2026-12-18, "Patrick"): a short squash, then the body flies up and away along
+    (dx, dy), accelerating, cartwheeling (torso.roll) with arms and legs flailing. Gone after `dur`."""
+    @a.layer
+    def fn(actor, t):
+        if t <= s:
+            return {}
+        u = min(1.5, (t - s) / dur)
+        e = u * u * (3 - 2 * min(1.0, u)) if u <= 1.0 else 1.0 + (u - 1.0) * 1.5
+        fl = math.sin((t - s) * 26)
+        return {"root.x": dx * e, "root.y": dy * e, "root.z": height * e, "torso.roll": spin * e,
+                "larm.raise": 70 + 25 * fl, "rarm.raise": 70 - 25 * fl, "lleg.swing": 35 * fl, "rleg.swing": -35 * fl}
+
+
+def perch(a, s, h):
+    """Up off the floor at height h from s on (stuck in a tree, on a roof)."""
+    @a.layer
+    def fn(actor, t):
+        return {"root.z": h} if t >= s else {}
+
+
 def slide(a, s, dist, dur=0.45):
     @a.layer
     def fn(actor, t):
@@ -235,6 +256,9 @@ def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0):
     return keys
 
 
+FRAME = {"hare": (3.0, 3.0, 9.6), "frita": (5.0, 2.6, 6.2), "gatekeeper": (4.0, 3.0, 9.0)}   # framing box at scale 1
+
+
 def add_turkeys(S, b, at, actors):
     """beat["turkeys"]: [{"id": "t1", "at": [x, y, yaw] or actor name, "show": "w3" (default 0), "hide": "w9",
     "walk": [["w4", x, y], ...], "pecks": ["w12"], "scale": 1.0}] -> animated turkey props.
@@ -264,8 +288,9 @@ def add_turkeys(S, b, at, actors):
         # bob for fliers), "scale_keys" [["w9", 1], ["w11", 0.2]] (shrink / grow, x the base scale)
         zk = [(at(w), v) for w, v in tk.get("z_keys", [])]
         sk = [(at(w), v) for w, v in tk.get("scale_keys", [])]
+        lk = [(at(w), -v) for w, v in tk.get("lean", [])]      # "lean": [["w3", 25], ["w6", 0]] deg forward
         hov = tk.get("hover", 0.0)
-        if zk or sk or hov:
+        if zk or sk or hov or lk:
             def _lerp(ks, t, dflt):
                 if not ks:
                     return dflt
@@ -278,11 +303,20 @@ def add_turkeys(S, b, at, actors):
                         return va + (vb - va) * u
                 return ks[-1][1]
             base = tk.get("scale", 1.0)
-            keys = [(t, x_, y_, yw, (_lerp(zk, t, z) if zk else z) + hov * math.sin(t * 2 * math.pi * 1.4), pt,
-                     base * _lerp(sk, t, 1.0))
+            keys = [(t, x_, y_, yw, (_lerp(zk, t, z) if zk else z) + hov * math.sin(t * 2 * math.pi * 1.4),
+                     pt + (_lerp(lk, t, 0.0) if lk else 0.0), base * _lerp(sk, t, 1.0))
                     for (t, x_, y_, yw, z, pt) in keys]
-        S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=tk.get("scale", 1.0), path=keys,
-                            vis=vis, style=tk.get("style", "turkey")))
+        sc = tk.get("scale", 1.0)
+        S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=sc, path=keys,
+                            vis=vis, style=tk.get("style", "turkey"), name=tk["id"],
+                            size=tuple(v * sc for v in FRAME.get(str(tk.get("style", "turkey")).partition(":")[0],
+                                                                 (3.2, 3.2, 4.2)))))
+        if str(tk.get("style", "")).startswith("hare"):     # "prop:<id>_face" frames just Patrick's head
+            ln = math.radians(tk["lean"][-1][1]) if tk.get("lean") else 0.0     # leaning: the head moves forward
+            fwd, hz = 0.4 * sc + math.sin(ln) * 5.6 * sc, math.cos(ln) * 5.6 * sc
+            fx, fy = -math.sin(math.radians(yaw)) * fwd, math.cos(math.radians(yaw)) * fwd
+            S.props.append(dict(kind="frame", pos=(x + fx, y + fy, hz - 2.4 * sc), size=(3.6 * sc, 3.0 * sc, 3.4 * sc),
+                                name=tk["id"] + "_face"))
         out[tk["id"]] = (x, y)
     return out
 
@@ -533,6 +567,14 @@ def build_beat(plan, i):
             FL.get_up(tg, t + 0.6, scene=S)
             straighten(a, t + 0.8)
             S.effect(t + 0.7, "sfx", name="boing", gain=0.4)
+        elif verb == "perch":                        # {"height": 4.6}: up off the floor (stuck in a tree)
+            perch(a, t, d.get("height", 4.0))
+        elif verb == "launch":                       # {"dx", "dy", "height": 16, "dur": 1.0}: flung into the sky
+            launch(a, t, dx=d.get("dx", 0.0), dy=d.get("dy", 0.0), height=d.get("height", 16.0),
+                   dur=d.get("dur", 1.0))
+            a.face(t, d.get("face", "terror"))
+            S.effect(t, "sfx", name="whoosh", gain=0.9)
+            S.effect(t, "impact", pos=(a.value("root.x", t), a.value("root.y", t), 0.3))
         elif verb == "jump":
             J.jump(a, t, dx=d.get("dx", 0.0), dy=d.get("dy", 0.0), height=d.get("height"), scene=S)
         elif verb == "hop":

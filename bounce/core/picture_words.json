@@ -789,7 +789,8 @@
    "need": [
     "verb:fly",
     "verb:land",
-    "creature:firefly"
+    "creature:firefly",
+    "verb:launch"
    ]
   },
   {
@@ -1033,7 +1034,9 @@
    ],
    "need": [
     "prop:cake",
-    "held:cake"
+    "held:cake",
+    "prop:carrot_cake",
+    "held:carrot_cake"
    ]
   },
   {
@@ -1088,6 +1091,84 @@
     "prop:mailbag",
     "held:mailbag",
     "creature:pigeon:cap"
+   ]
+  },
+  {
+   "words": [
+    "bunny",
+    "bunnies",
+    "hare",
+    "rabbit",
+    "patrick",
+    "patrick's"
+   ],
+   "need": [
+    "creature:hare"
+   ]
+  },
+  {
+   "words": [
+    "lettuce"
+   ],
+   "need": [
+    "held:lettuce",
+    "held:lettuce_gold",
+    "prop:lettuce",
+    "prop:lettuce_gold"
+   ]
+  },
+  {
+   "words": [
+    "launch",
+    "launches",
+    "launched",
+    "launching"
+   ],
+   "need": [
+    "verb:launch"
+   ]
+  },
+  {
+   "words": [
+    "crown",
+    "crowned"
+   ],
+   "need": [
+    "prop:crown",
+    "held:crown"
+   ]
+  },
+  {
+   "words": [
+    "tree",
+    "trees"
+   ],
+   "need": [
+    "set:park",
+    "set:playground"
+   ]
+  },
+  {
+   "words": [
+    "blink",
+    "blinks",
+    "blinked"
+   ],
+   "need": [
+    "creature:hare:blink"
+   ]
+  },
+  {
+   "words": [
+    "stare",
+    "stared",
+    "stares",
+    "staring"
+   ],
+   "need": [
+    "creature:hare",
+    "face:stare",
+    "face:shock"
    ]
   }
  ]

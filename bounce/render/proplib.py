@@ -685,12 +685,25 @@ def crown(k):
         k.sphere(0.08, (math.cos(a + 0.52) * 0.64, math.sin(a + 0.52) * 0.64, 0.18), "#dc2626", rough=0.2)
 
 
+
+def tree(k):
+    """A big round park tree (~10.5 tall) with a thick branch out front (top at z 3.0, tip 3.3 in front)."""
+    k.cyl(0.55, 6.0, (0, 0, 3.0), "#7a5232", rough=0.9)                                     # trunk
+    k.box((0.55, 3.4, 0.4), (0, 1.6, 2.8), "#6b4628", rough=0.9)                              # front branch (top z 3.0)
+    rng = random.Random(3)
+    for i in range(9):                                                                      # leafy canopy
+        a = 2 * math.pi * i / 9
+        k.sphere(rng.uniform(1.6, 2.2), (math.cos(a) * 1.9, math.sin(a) * 1.5 - 0.6, 7.6 + rng.uniform(-0.6, 0.9)),
+                 "#4caf50" if i % 2 else "#3f9a45", rough=0.9)
+    k.sphere(2.4, (0, -0.4, 9.0), "#46a74b", rough=0.9)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake pepper_cloud lettuce lettuce_gold carrot_cake crown").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake pepper_cloud lettuce lettuce_gold carrot_cake crown tree").split()}
 
 
 def build(name, parent=None):

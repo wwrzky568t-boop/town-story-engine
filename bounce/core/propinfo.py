@@ -77,6 +77,7 @@ PROPS = {
     "lettuce_gold": dict(size=(1.3, 1.3, 1.0), hand=True),
     "carrot_cake":  dict(size=(2.5, 2.5, 1.7), hand=True, grip=(0.0, 0.2, -2.0)),
     "crown":        dict(size=(1.4, 1.4, 0.9)),
+    "tree":         dict(size=(6.0, 5.0, 10.5)),
     "pepper_cloud": dict(size=(4.4, 3.0, 3.4)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}

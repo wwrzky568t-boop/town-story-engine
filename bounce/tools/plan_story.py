@@ -19,7 +19,8 @@ plan.json
             {"who": "leo", "do": "fall", "at": "w9"}],                          fall: the IMPACT lands at that word
      "shots": [{"at": "w0", "on": "leo", "size": "medium", "height": "chest", "az": 45, "follow": true}],  optional
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
-     "bus": "w2",               a school bus passes behind (school_front)
+     "bus": "w2",               a school bus passes behind (school_front); its middle at "w2"
+     "bus_y": -9.5, "bus_speed": 42, "bus_dir": 1,   optional: lane, speed (studs/s), direction (+1 = to +x)
      "sfx": [["sparkle", "w5", 0.5]],
      "look": "hall_night",      optional look override
      "flash": [["w5", 0.9]]}    screen flash on a word (peak 0-1, optional colour as a 3rd value)
@@ -845,7 +846,7 @@ def build_beat(plan, i):
         if life[1]:
             crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid)
     if b.get("bus") is not None:
-        bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
+        bus_pass(S, at(b["bus"]), y=b.get("bus_y", -9.5), speed=b.get("bus_speed", 42.0), direction=b.get("bus_dir", 1))
     for name, tt, g in b.get("sfx", []):
         S.effect(at(tt), "sfx", name=name, gain=g)
     for fl in b.get("flash", []):                    # screen flash: [["w3", 0.9]] or [["w3", 0.9, "#ff3030"]]

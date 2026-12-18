@@ -605,7 +605,8 @@
    ],
    "need": [
     "verb:walk",
-    "verb:run"
+    "verb:run",
+    "verb:backwards"
    ]
   },
   {

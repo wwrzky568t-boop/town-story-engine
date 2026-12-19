@@ -654,8 +654,43 @@ def present_pile(k):
         k.box((0.16, w + 0.02, h + 0.02), (x, y, z + h / 2), r, rot=(0, 0, 12 * (i - 2)), bevel=0.01)
 
 
+def golden_carrot(k):
+    """A shiny gold carrot (Santa's prize), point down, green leaves on top."""
+    k.cyl(0.28, 1.4, (0, 0, 0.7), "#facc15", r2=0.04, rot=(180, 0, 0), sides=14, rough=0.2, bevel=0.05)
+    for i in range(1, 5):
+        k.cyl(0.29 - i * 0.05, 0.03, (0, 0, 1.4 - i * 0.27), "#ca8a04", sides=14, bevel=0.0)
+    for ang in (-25, 0, 25):
+        k.box((0.12, 0.12, 0.7), (math.sin(math.radians(ang)) * 0.2, 0, 1.7), "#16a34a", rot=(0, ang, 0), bevel=0.04)
+
+
+def _snowman_body(k):
+    k.sphere(1.5, (0, 0, 1.35), "#f8fbff", rough=0.6)
+    k.sphere(1.1, (0, 0, 3.4), "#f8fbff", rough=0.6)
+    k.sphere(0.8, (0, 0, 4.95), "#f8fbff", rough=0.6)
+    for sx in (-1, 1):
+        k.sphere(0.11, (sx * 0.28, 0.7, 5.15), "#111827", rough=0.5)                    # coal eyes
+    for z in (3.0, 3.45, 3.9):
+        k.sphere(0.1, (0, 1.05, z), "#111827", rough=0.5)                               # buttons
+    k.torus(0.72, 0.16, (0, 0, 4.35), "#dc2626", seg=18, ring=8)                         # scarf
+    k.cyl(0.62, 0.12, (0, 0, 5.62), "#111827", sides=16, bevel=0.02)                     # top hat
+    k.cyl(0.42, 0.75, (0, 0, 6.05), "#111827", sides=16, bevel=0.03)
+    for sx in (-1, 1):                                                                  # stick arms
+        k.box((1.6, 0.12, 0.12), (sx * 1.6, 0, 3.6), "#7c4a1e", rot=(0, sx * -25, 0), bevel=0.02)
+
+
+def snowman(k):
+    """A snowman with coal eyes, a red scarf, a top hat and a carrot nose (facing +y)."""
+    _snowman_body(k)
+    k.cyl(0.14, 0.75, (0, 1.12, 4.95), "#f97316", r2=0.02, rot=(-90, 0, 0), sides=12, rough=0.7)
+
+
+def snowman_nonose(k):
+    """The same snowman after his carrot nose was taken."""
+    _snowman_body(k)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
-    "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
+    "golden_carrot snowman snowman_nonose controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "

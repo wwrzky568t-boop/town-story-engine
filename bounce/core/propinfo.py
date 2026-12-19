@@ -73,6 +73,9 @@ PROPS = {
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
     # christmas (2026-12-19)
     "candy_cane":   dict(size=(1.0, 0.3, 2.2), hand=True),
+    "golden_carrot": dict(size=(0.6, 0.6, 2.1), hand=True),
+    "snowman":      dict(size=(3.0, 3.0, 6.4)),
+    "snowman_nonose": dict(size=(3.0, 3.0, 6.4)),
     "carrot":       dict(size=(0.6, 0.6, 2.1), hand=True),
     "sack":         dict(size=(2.6, 2.2, 3.2), hand=True),
     "present":      dict(size=(1.2, 1.2, 1.3), hand=True),

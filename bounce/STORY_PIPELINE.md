@@ -374,7 +374,8 @@ Built for "Patrick vs the Grinch".
   kid height at scale 1. Bunnies hop high when they `walk`. `"lock_yaw": true` keeps any creature's facing while
   it moves (knocked backwards). `scale_keys` grows him (5.2 = taller than the North Pole workshop).
 - **Pose** `kick` (right leg up, arms out).
-- **Props:** candy_cane, carrot, sack, present (hand); present_pile (placed). A carrot thrown with a `path` and
+- **Props:** candy_cane, carrot, golden_carrot, sack, present (hand); present_pile, snowman, snowman_nonose
+  (placed; swap snowman -> snowman_nonose with hide/show when someone takes his carrot nose). A carrot thrown with a `path` and
   `"scale": 2.2` reads as "the biggest carrot".
 - **Cast:** `grinch` (Santa's suit, green skin, no beard; made from santa's built avatar).
 - **Test:** `SET=north_pole python bounce/run.py bounce/scenes/bunnytest.py --fps 24 --sheet-only`.

@@ -606,12 +606,60 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# christmas (2026-12-19): Patrick vs the Grinch
+def candy_cane(k):
+    """A red-and-white striped candy cane, held upright; the hook at the top."""
+    for i in range(6):
+        k.cyl(0.13, 0.3, (0, 0, 0.15 + i * 0.3), "#e0242c" if i % 2 else "#ffffff", sides=12, bevel=0.0)
+    k.torus(0.3, 0.13, (0.3, 0, 1.85), "#e0242c", rot=(90, 0, 0), seg=16, ring=8)
+    k.box((0.3, 0.3, 0.3), (0.62, 0, 1.75), "#ffffff", bevel=0.1)
+
+
+def carrot(k):
+    """An orange carrot, point down, green leaves on top."""
+    k.cyl(0.28, 1.4, (0, 0, 0.7), "#f97316", r2=0.04, rot=(180, 0, 0), sides=14, rough=0.7, bevel=0.05)
+    for i in range(1, 5):
+        k.cyl(0.29 - i * 0.05, 0.03, (0, 0, 1.4 - i * 0.27), "#c2410c", sides=14, bevel=0.0)
+    for ang in (-25, 0, 25):
+        k.box((0.12, 0.12, 0.7), (math.sin(math.radians(ang)) * 0.2, 0, 1.7), "#16a34a", rot=(0, ang, 0), bevel=0.04)
+
+
+def sack(k):
+    """The Grinch's giant green sack, stuffed with presents poking out of the top."""
+    k.sphere(1.3, (0, 0, 1.25), "#3f7d2a", scale=(1.0, 0.85, 1.0), rough=0.9)
+    k.cyl(0.45, 0.5, (0, 0, 2.5), "#3f7d2a", r2=0.3, sides=14, rough=0.9, bevel=0.05)
+    k.torus(0.32, 0.08, (0, 0, 2.35), "#a16207", seg=16, ring=6)                        # rope
+    for i, (x, c) in enumerate(((-0.35, "#ef4444"), (0.0, "#3b82f6"), (0.38, "#facc15"))):
+        k.box((0.5, 0.5, 0.5), (x, 0.05, 2.85 + 0.12 * (i % 2)), c, rot=(0, 0, 15 * (i - 1)), bevel=0.06)
+
+
+def present(k):
+    """A wrapped present: red box, gold ribbon and bow."""
+    k.box((1.2, 1.2, 1.0), (0, 0, 0.5), "#dc2626", rough=0.5, bevel=0.06)
+    k.box((1.22, 0.22, 1.02), (0, 0, 0.5), "#facc15", rough=0.4, bevel=0.02)
+    k.box((0.22, 1.22, 1.02), (0, 0, 0.5), "#facc15", rough=0.4, bevel=0.02)
+    for sx in (-1, 1):
+        k.sphere(0.2, (sx * 0.18, 0, 1.1), "#facc15", scale=(1.3, 0.6, 0.8), rough=0.4)
+
+
+def present_pile(k):
+    """A pile of wrapped presents (under the tree / in the snow)."""
+    gifts = [(-1.3, 0.2, 1.2, 1.0, "#dc2626", "#facc15"), (0.1, -0.2, 1.4, 1.2, "#2563eb", "#f8fafc"),
+             (1.5, 0.3, 1.0, 0.8, "#16a34a", "#dc2626"), (-0.5, 1.1, 0.9, 0.7, "#facc15", "#dc2626"),
+             (0.9, 1.2, 0.8, 0.9, "#a855f7", "#facc15"), (-0.4, -0.1, 0.8, 0.6, "#f472b6", "#f8fafc")]
+    for i, (x, y, w, h, c, r) in enumerate(gifts):
+        z = 1.2 if i == 5 else 0.0
+        k.box((w, w, h), (x, y, z + h / 2), c, rot=(0, 0, 12 * (i - 2)), rough=0.5, bevel=0.05)
+        k.box((w + 0.02, 0.16, h + 0.02), (x, y, z + h / 2), r, rot=(0, 0, 12 * (i - 2)), bevel=0.01)
+        k.box((0.16, w + 0.02, h + 0.02), (x, y, z + h / 2), r, rot=(0, 0, 12 * (i - 2)), bevel=0.01)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon candy_cane carrot sack present present_pile").split()}
 
 
 def build(name, parent=None):

@@ -194,7 +194,7 @@ def bus_pass(S, t_mid, y=-9.5, speed=42.0, direction=1):
 
 # ------------------------------------------------------------------ creature props (turkey)
 
-def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0):
+def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0, bob=0.18, freq=14.0, rock_deg=8.0, lock_yaw=False):
     """Waddle keys: start (t, x, y, yaw); legs [(t, x, y)] walk to each point from t; pecks [t]. Body bobs and
     rocks while walking, a peck pitches the whole bird forward. Keys every 1/12 s."""
     t0, x, y, yaw = start
@@ -217,9 +217,10 @@ def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0):
             elif t >= a:
                 u = (t - a) / max(1e-6, b_ - a)
                 px, py = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
-                yw = math.degrees(math.atan2(-(x1 - x0), (y1 - y0)))
-                z = 0.18 * abs(math.sin((t - a) * 14))
-                rock = 8 * math.sin((t - a) * 14)
+                if not lock_yaw:                      # lock_yaw: knocked backwards, keeps facing the same way
+                    yw = math.degrees(math.atan2(-(x1 - x0), (y1 - y0)))
+                z = bob * abs(math.sin((t - a) * freq))
+                rock = rock_deg * math.sin((t - a) * freq)
                 moving = True
                 break
         pitch = 0.0
@@ -235,7 +236,8 @@ def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0):
 
 def add_turkeys(S, b, at, actors):
     """beat["turkeys"]: [{"id": "t1", "at": [x, y, yaw] or actor name, "show": "w3" (default 0), "hide": "w9",
-    "walk": [["w4", x, y], ...], "pecks": ["w12"], "scale": 1.0}] -> animated turkey props.
+    "walk": [["w4", x, y], ...], "pecks": ["w12"], "scale": 1.0, "lock_yaw": false}] -> animated turkey props.
+    Style "bunny" hops high when it walks; "lock_yaw": true keeps its facing while it moves (knocked backwards).
     Verbs: {"who": "dad", "do": "turkey", "id": "t1", "at": "w5"} hides the person and pops the turkey in at their
     spot; {"who": "jax", "do": "unturkey", "id": "t1", "at": ...} pops the person back and removes the turkey."""
     out = {}
@@ -253,7 +255,10 @@ def add_turkeys(S, b, at, actors):
             vis.append([at(tk["hide"]), False])
         legs = [(at(w[0]), w[1], w[2]) for w in tk.get("walk", [])]
         keys = _turkey_keys((0.0, x, y, yaw), legs, [at(p) for p in tk.get("pecks", [])], S.duration,
-                            speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0))
+                            speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0),
+                            **(dict(bob=1.1, freq=8.0, rock_deg=3.0) if str(tk.get("style", "")).startswith("bunny")
+                               else {}),                      # bunnies hop high
+                            lock_yaw=bool(tk.get("lock_yaw")))
         if tk.get("trail") in actors:                # glued to an actor's path (e.g. the person who poofed)
             src = actors[tk["trail"]]
             keys = [(t, src.value("root.x", t), src.value("root.y", t), src.value("root.yaw", t), z, pt)

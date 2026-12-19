@@ -1,0 +1,19 @@
+{
+  "name": "grinch",
+  "role": "the Grinch (green, in a Santa suit)",
+  "height": 1.2,
+  "body_colors": {
+    "head": "#7CB342",
+    "torso": "#7CB342",
+    "left_arm": "#7CB342",
+    "right_arm": "#7CB342",
+    "left_leg": "#7CB342",
+    "right_leg": "#7CB342"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    115390884320053
+  ],
+  "shirt": 11468133809,
+  "pants": 116184411151787
+}

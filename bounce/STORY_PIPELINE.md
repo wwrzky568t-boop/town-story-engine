@@ -95,7 +95,7 @@ catalogue clothing:
 - **Kids:** red (Leo), mia, jax, nora, theo, zoe, ben, kai, lily, remy, tess, skye, rosa, milo, ivy, dex.
 - **Adults:** mom, dad, dad_rain, teacher, principal, lunchlady, mayor, grandma, doctor, doctor_suit, fogg, gary,
   pizza_guy.
-- **Christmas:** santa, mrsclaus, and the elves pip and holly.
+- **Christmas:** santa, mrsclaus, the elves pip and holly, and grinch.
 
 To add a character: `python new_character.py` (see CHARACTERS.md).
 
@@ -366,6 +366,18 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
   invisible framing box. Shoot it with `{"on": "prop:maze_ring", "size": "wide", "height": "top"}`.
 - **Cast**: `gary` (long grey beard) and `pizza_guy` (red cap, beard).
 - **Test**: `python bounce/run.py bounce/scenes/gktest.py ...` renders the Gatekeeper.
+
+### Christmas kit: Patrick the bunny, the Grinch (2026-12-19)
+
+Built for "Patrick vs the Grinch".
+- **Creature** `bunny` (`"bunny:hat"` adds a Santa hat) through `"turkeys"`: an upright brown cartoon bunny, about
+  kid height at scale 1. Bunnies hop high when they `walk`. `"lock_yaw": true` keeps any creature's facing while
+  it moves (knocked backwards). `scale_keys` grows him (5.2 = taller than the North Pole workshop).
+- **Pose** `kick` (right leg up, arms out).
+- **Props:** candy_cane, carrot, sack, present (hand); present_pile (placed). A carrot thrown with a `path` and
+  `"scale": 2.2` reads as "the biggest carrot".
+- **Cast:** `grinch` (Santa's suit, green skin, no beard; made from santa's built avatar).
+- **Test:** `SET=north_pole python bounce/run.py bounce/scenes/bunnytest.py --fps 24 --sheet-only`.
 
 ## 4. Render
 

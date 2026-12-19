@@ -131,6 +131,8 @@ POSES = {
                "head.turn": 10, "torso.twist": 25},
     "wave": {"rarm.raise": -25, "rarm.swing": 162, "head.tilt": 10},
 }
+POSES["kick"] = {"rleg.swing": 85, "lleg.swing": -10, "torso.pitch": -14, "arms.raise": (38, 38),
+                 "arms.swing": (-20, 30), "head.nod": -6}
 POSES["ta-da"] = POSES["tada"] = POSES["both_arms_up"]
 POSES["carry"] = POSES["hold_forward"]
 

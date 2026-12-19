@@ -7,6 +7,7 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   cootie      the small cootie bug that spreads it (green, big eyes); scale 0.3-0.5 for swarms
   queen       the Cootie Queen: crowned, angry face, purple-spotted, big wings; use scale 3.5-4.5
   dog         a friendly brown dog with floppy ears and a red collar (scale 0.8)
+  bunny       Patrick: a brown cartoon bunny, long ears, big orange eyes ("bunny:hat" adds a Santa hat); scale 1
   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
 
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
@@ -16,7 +17,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "bunny")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -143,6 +144,41 @@ def dog(k, coat="#c58a50"):
     k.box((1.2, 0.2, 0.25), (0, 1.0, 2.0), "#ef4444", bevel=0.06)                          # collar
 
 
+def bunny(k, hat=False):
+    """Patrick (2026-12-19): an upright brown cartoon bunny, about kid height (5.9 with ears at scale 1). Cream
+    belly and muzzle, long ears with pink insides, big orange eyes, pink nose, buck teeth, whiskers, cotton tail."""
+    fur, cream, pink, eye = "#9b5a2e", "#f3e4cc", "#f4a6b8", "#f59e0b"
+    for sx in (-1, 1):
+        k.sphere(0.5, (sx * 0.55, 0.35, 0.2), fur, scale=(0.85, 1.5, 0.5), rough=0.8)           # big feet
+        k.sphere(0.22, (sx * 0.55, 0.95, 0.16), cream, scale=(1.3, 0.8, 0.6), rough=0.8)       # toes
+    k.sphere(1.15, (0, 0, 1.55), fur, scale=(1.0, 0.85, 1.12), rough=0.85)                     # body
+    k.sphere(0.85, (0, 0.42, 1.45), cream, scale=(0.95, 0.62, 1.08), rough=0.85)               # belly
+    k.sphere(0.38, (0, -0.98, 1.2), "#ffffff", rough=0.9)                                      # cotton tail
+    for sx in (-1, 1):
+        k.sphere(0.32, (sx * 0.72, 0.72, 1.95), fur, scale=(0.9, 1.0, 1.5), rough=0.85)        # arms
+        k.sphere(0.2, (sx * 0.7, 0.92, 1.58), cream, rough=0.85)                               # paws
+    k.sphere(1.0, (0, 0.18, 3.2), fur, scale=(1.12, 0.95, 0.98), rough=0.85)                   # head
+    for sx in (-1, 1):
+        k.sphere(0.36, (sx * 0.27, 0.98, 2.92), "#ffffff", scale=(1, 0.75, 0.85), rough=0.8)   # cheeks
+    k.sphere(0.18, (0, 1.2, 3.12), pink, scale=(1.25, 0.8, 0.9), rough=0.4)                    # nose
+    k.box((0.34, 0.08, 0.3), (0, 1.17, 2.68), "#ffffff", bevel=0.04, rough=0.3)               # buck teeth
+    k.box((0.02, 0.1, 0.3), (0, 1.22, 2.68), "#d6d3d1", bevel=0.0)
+    for sx in (-1, 1):
+        k.sphere(0.4, (sx * 0.44, 0.86, 3.48), "#ffffff", scale=(1, 0.5, 1.12), rough=0.3)    # eye white rim
+        k.sphere(0.34, (sx * 0.44, 0.93, 3.48), eye, scale=(1, 0.5, 1.1), rough=0.25)         # orange iris
+        k.sphere(0.17, (sx * 0.44, 1.05, 3.46), "#111111", scale=(1, 0.5, 1.1), rough=0.2)    # pupil
+        k.sphere(0.07, (sx * 0.38, 1.12, 3.58), "#ffffff", rough=0.2)                          # catch-light
+        for dz, ang in ((0.06, 8), (-0.08, -8)):                                               # whiskers
+            k.box((0.95, 0.03, 0.03), (sx * 0.82, 1.08, 2.98 + dz), "#ffffff", rot=(0, sx * ang, sx * 12),
+                  bevel=0.0, rough=0.4)
+        k.sphere(1.0, (sx * 0.45, 0.05, 4.95), fur, scale=(0.3, 0.16, 1.2), rough=0.85)        # long ears
+        k.sphere(1.0, (sx * 0.45, 0.16, 4.95), pink, scale=(0.19, 0.08, 1.0), rough=0.6)
+    if hat:                                                                                     # Santa hat
+        k.cyl(0.78, 1.3, (0.0, 0.05, 4.45), "#dc2626", r2=0.06, rot=(-12, 0, 0), rough=0.6)
+        k.torus(0.78, 0.17, (0.0, 0.08, 3.85), "#ffffff", rough=0.9)
+        k.sphere(0.2, (0.0, -0.22, 5.12), "#ffffff", rough=0.9)
+
+
 def gatekeeper(k, pose="down", red=False):
     """The maze's Gatekeeper (2026-11-20): a hunched stone giant, mossy, heavy brow, glowing eyes (cyan, or red when
     it hunts), a big nose (it sniffs) and arms so long the fists hang by its ankles. Kid-sized like the other
@@ -209,6 +245,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         queen(k)
     elif style == "dog":
         dog(k)
+    elif style == "bunny":
+        bunny(k, hat=(arg == "hat"))
     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
         opts = arg.split(":") if arg else []
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)

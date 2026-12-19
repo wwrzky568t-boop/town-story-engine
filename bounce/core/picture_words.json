@@ -1202,6 +1202,65 @@
     "set:school_front",
     "set:school_hall"
    ]
+  },
+  {
+   "words": [
+    "present",
+    "presents",
+    "gift",
+    "gifts",
+    "wrapped"
+   ],
+   "need": [
+    "prop:gift",
+    "held:gift"
+   ]
+  },
+  {
+   "words": [
+    "candy",
+    "cane",
+    "canes"
+   ],
+   "need": [
+    "held:candy_cane",
+    "prop:candy_cane"
+   ]
+  },
+  {
+   "words": [
+    "roof"
+   ],
+   "need": [
+    "prop:roof"
+   ]
+  },
+  {
+   "words": [
+    "hat"
+   ],
+   "need": [
+    "creature:hare:santa"
+   ]
+  },
+  {
+   "words": [
+    "santa"
+   ],
+   "need": [
+    "set:north_pole"
+   ]
+  },
+  {
+   "words": [
+    "christmas"
+   ],
+   "need": [
+    "set:north_pole",
+    "prop:gift",
+    "creature:hare:santa",
+    "sign"
+   ]
   }
  ]
 }

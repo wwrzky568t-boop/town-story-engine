@@ -307,7 +307,8 @@ def add_turkeys(S, b, at, actors):
                      pt + (_lerp(lk, t, 0.0) if lk else 0.0), base * _lerp(sk, t, 1.0))
                     for (t, x_, y_, yw, z, pt) in keys]
         sc = tk.get("scale", 1.0)
-        S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=sc, path=keys,
+        z0 = tk.get("z", 0.0)
+        S.props.append(dict(kind="turkey", pos=(x, y, z0), yaw=yaw, scale=sc, path=keys,
                             vis=vis, style=tk.get("style", "turkey"), name=tk["id"],
                             size=tuple(v * sc for v in FRAME.get(str(tk.get("style", "turkey")).partition(":")[0],
                                                                  (3.2, 3.2, 4.2)))))
@@ -315,7 +316,7 @@ def add_turkeys(S, b, at, actors):
             ln = math.radians(tk["lean"][-1][1]) if tk.get("lean") else 0.0     # leaning: the head moves forward
             fwd, hz = 0.4 * sc + math.sin(ln) * 5.6 * sc, math.cos(ln) * 5.6 * sc
             fx, fy = -math.sin(math.radians(yaw)) * fwd, math.cos(math.radians(yaw)) * fwd
-            S.props.append(dict(kind="frame", pos=(x + fx, y + fy, hz - 2.4 * sc), size=(3.6 * sc, 3.0 * sc, 3.4 * sc),
+            S.props.append(dict(kind="frame", pos=(x + fx, y + fy, z0 + hz - 2.4 * sc), size=(3.6 * sc, 3.0 * sc, 3.4 * sc),
                                 name=tk["id"] + "_face"))
         out[tk["id"]] = (x, y)
     return out

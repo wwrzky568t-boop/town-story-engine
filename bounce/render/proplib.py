@@ -709,12 +709,48 @@ def fridge(k):
         k.box((0.3, 0.06, 0.3), (-0.8 + i * 0.45, 1.13, 5.4 - (i % 2) * 0.4), c, bevel=0.03)
 
 
+
+def gift(k):
+    """A wrapped present (1.3 cube): red paper, gold ribbon both ways, a big bow on top."""
+    k.box((1.3, 1.3, 1.1), (0, 0, 0.55), "#dc2626", rough=0.45, bevel=0.06)
+    k.box((1.34, 0.22, 1.14), (0, 0, 0.55), "#facc15", rough=0.3, bevel=0.02)
+    k.box((0.22, 1.34, 1.14), (0, 0, 0.55), "#facc15", rough=0.3, bevel=0.02)
+    for sx in (-1, 1):
+        o = k.sphere(0.26, (sx * 0.22, 0, 1.22), "#fde047", scale=(1.2, 0.55, 0.8), rough=0.3)
+        o.rotation_euler = (0, math.radians(sx * -25), 0)
+
+
+def candy_cane(k):
+    """A held candy cane, ~1.6 long, red and white stripes, hook on top."""
+    for i in range(6):
+        k.cyl(0.09, 0.22, (0, 0, 0.12 + i * 0.22), "#e0242c" if i % 2 else "#ffffff", rough=0.35)
+    for i in range(4):
+        a = math.radians(i * 55)
+        k.sphere(0.1, (0.22 - 0.22 * math.cos(a), 0, 1.35 + 0.22 * math.sin(a)), "#e0242c" if i % 2 else "#ffffff",
+                 rough=0.35)
+
+
+def roof(k):
+    """A snowy house roof top (16 wide) with a brick chimney: something to stand on at night (top ridge z ~4.2)."""
+    for sy in (-1, 1):
+        o = k.box((16.0, 4.4, 0.4), (0, sy * 1.6, 2.6), "#5b3a29", rough=0.8, bevel=0.05)
+        o.rotation_euler = (math.radians(sy * -40), 0, 0)
+        o2 = k.box((16.1, 4.4, 0.18), (0, sy * 1.67, 2.86), "#f8fbff", rough=0.6, bevel=0.03)   # snow
+        o2.rotation_euler = (math.radians(sy * -40), 0, 0)
+    k.box((15.0, 6.0, 2.2), (0, 0, 1.1), "#c8b89a", rough=0.8, bevel=0.02)                  # wall below
+    k.box((1.4, 1.4, 2.6), (4.5, -0.6, 4.3), "#9a3b2c", rough=0.8, bevel=0.04)               # chimney
+    k.box((1.6, 1.6, 0.25), (4.5, -0.6, 5.65), "#f8fbff", rough=0.6, bevel=0.03)
+    rng = random.Random(9)
+    for i in range(10):                                                                     # fairy lights
+        k.sphere(0.12, (-7 + i * 1.55, 3.1, 1.95), ("#ef4444", "#22c55e", "#facc15", "#3b82f6")[i % 4], emit=5.0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake pepper_cloud lettuce lettuce_gold carrot_cake crown tree fridge").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake pepper_cloud lettuce lettuce_gold carrot_cake crown tree fridge gift candy_cane roof").split()}
 
 
 def build(name, parent=None):

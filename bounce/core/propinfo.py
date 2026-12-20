@@ -80,6 +80,12 @@ PROPS = {
     "sack":         dict(size=(2.6, 2.2, 3.2), hand=True),
     "present":      dict(size=(1.2, 1.2, 1.3), hand=True),
     "present_pile": dict(size=(4.2, 3.0, 2.2)),
+    # prison tour (2026-12-20)
+    "bucket":       dict(size=(1.9, 1.8, 1.5)),
+    "hose":         dict(size=(8.6, 2.3, 0.7)),
+    "keys":         dict(size=(0.8, 0.2, 1.3), hand=True),
+    "notebook":     dict(size=(1.1, 0.2, 1.4), hand=True),
+    "cell_door":    dict(size=(3.8, 0.4, 7.6)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 

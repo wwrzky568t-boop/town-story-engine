@@ -689,12 +689,57 @@ def snowman_nonose(k):
     _snowman_body(k)
 
 
+# prison tour (2026-12-20): Follow the Guide
+def bucket(k):
+    """A grey mop bucket with a handle (a trip hazard)."""
+    k.cyl(0.75, 1.3, (0, 0, 0.65), "#9ca3af", r2=0.9, sides=20, rough=0.4, bevel=0.04)
+    k.cyl(0.8, 0.06, (0, 0, 1.28), "#4b5563", sides=20, bevel=0.0)
+    k.cyl(0.7, 0.05, (0, 0, 1.2), "#7dd3fc", sides=20, rough=0.1, bevel=0.0)            # water
+    k.torus(0.8, 0.05, (0, 0, 1.4), "#374151", rot=(90, 0, 0), seg=20, ring=6)
+    k.box((1.9, 0.5, 0.5), (0, 0, 0.25), "#facc15", bevel=0.08)                         # yellow wheel base
+
+
+def hose(k):
+    """A green garden hose: a coil plus a long length lying across the floor along x (a trip hazard)."""
+    for i in range(3):
+        k.torus(1.0 - i * 0.05, 0.12, (-3.5, 0, 0.13 + i * 0.22), "#16a34a", seg=24, ring=8)
+    k.cyl(0.12, 7.0, (0.0, -0.6, 0.12), "#16a34a", rot=(0, 90, 0), sides=10, bevel=0.0)
+    k.box((0.4, 0.3, 0.3), (3.6, -0.6, 0.15), "#a3a3a3", bevel=0.05)                    # brass nozzle
+
+
+def keys(k):
+    """A ring of big old iron jail keys (held)."""
+    k.torus(0.32, 0.05, (0, 0, 0.9), "#9ca3af", rot=(90, 0, 0), seg=18, ring=6, rough=0.3)
+    for i, ang in enumerate((-25, 0, 25)):
+        dx = math.sin(math.radians(ang)) * 0.35
+        k.box((0.09, 0.06, 0.75), (dx, 0, 0.35), "#d4a017", rot=(0, ang, 0), rough=0.3, bevel=0.02)
+        k.box((0.28, 0.06, 0.12), (dx + 0.08, 0, 0.05), "#d4a017", rot=(0, ang, 0), rough=0.3, bevel=0.02)
+
+
+def notebook(k):
+    """A small spiral notebook (my notes)."""
+    k.box((1.1, 0.12, 1.4), (0, 0, 0.7), "#f59e0b", rough=0.6, bevel=0.03)
+    k.box((1.0, 0.13, 1.3), (0.02, 0.01, 0.7), "#fefce8", rough=0.7, bevel=0.0)
+    for z in range(6):
+        k.box((0.06, 0.16, 0.08), (-0.5, 0, 0.2 + z * 0.2), "#6b7280", bevel=0.0)
+
+
+def cell_door(k):
+    """A sliding barred cell door, 3.8 wide x 7.6 tall, centred on x 0 (slide it along x with a path)."""
+    iron = "#3f4652"
+    for x in range(-4, 5):
+        k.cyl(0.11, 7.4, (x * 0.44, 0, 3.8), iron, sides=8, rough=0.35, bevel=0.0)
+    for z in (0.15, 3.6, 7.5):
+        k.box((3.8, 0.28, 0.28), (0, 0, z), iron, rough=0.35, bevel=0.04)
+    k.box((0.3, 0.4, 0.7), (1.45, 0.2, 3.6), "#1f2937", bevel=0.05)                       # lock box
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "golden_carrot snowman snowman_nonose controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon candy_cane carrot sack present present_pile").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon candy_cane carrot sack present present_pile bucket hose keys notebook cell_door").split()}
 
 
 def build(name, parent=None):

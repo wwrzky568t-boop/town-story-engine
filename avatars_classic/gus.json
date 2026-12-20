@@ -1,0 +1,19 @@
+{
+  "name": "gus",
+  "role": "prison tour guide (bald, beard, blue shirt, name badge)",
+  "height": 1.2,
+  "body_colors": {
+    "head": "#E0AC69",
+    "torso": "#E0AC69",
+    "left_arm": "#E0AC69",
+    "right_arm": "#E0AC69",
+    "left_leg": "#E0AC69",
+    "right_leg": "#E0AC69"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    18612807700
+  ],
+  "shirt": "painted (assets/avatars_classic/gus/body.png)",
+  "pants": 12701289276
+}

@@ -135,6 +135,36 @@ POSES["kick"] = {"rleg.swing": 85, "lleg.swing": -10, "torso.pitch": -14, "arms.
                  "arms.swing": (-20, 30), "head.nod": -6}
 POSES["ta-da"] = POSES["tada"] = POSES["both_arms_up"]
 POSES["carry"] = POSES["hold_forward"]
+POSES["laugh"] = {"arms.swing": (38, 38), "arms.twist": (48, 48), "arms.raise": (6, 6), "head.nod": -18,
+                  "torso.pitch": -9}                       # hands on the belly, head thrown back
+
+
+def clap(a, t, dur=1.2, face="happy", scene=None):
+    """Clapping (2026-12-20): forearms up in front, the hands meet ~4 times a second, then rest. Returns t + dur."""
+    a.face(t, face)
+    a.move(t, 3 * F, {"arms.swing": (92, 92), "arms.twist": (-18, -18), "arms.raise": (0, 0)}, ease="out")
+    n = max(2, int(dur * 4))
+    for i in range(n):
+        tt = t + 3 * F + i * 0.25
+        a.move(tt, 0.1, {"arms.twist": (30, 30)}, ease="out")
+        a.move(tt + 0.12, 0.12, {"arms.twist": (-14, -14)}, ease="smooth")
+    a.move(t + dur, 5 * F, _full("rest"), ease="smooth")
+    return t + dur + 5 * F
+
+
+def laugh(a, t, dur=1.6, face="grin", scene=None):
+    """Belly laugh (prison tour 2026-12-20): head back, hands on the belly, the body bounces ~5 times a second
+    (torso pitches forward and back, small root hops), then relaxes to rest. Returns t + dur."""
+    a.face(t, face)
+    z0 = a.ch["root.z"].sample(t)
+    a.move(t, 3 * F, _full("laugh"), ease="out")
+    n = max(2, int(dur * 5))
+    for i in range(n):
+        tt = t + 3 * F + i * 0.2
+        a.move(tt, 0.1, {"root.z": z0 + 0.12, "torso.pitch": -16, "head.nod": -24}, ease="smooth")
+        a.move(tt + 0.1, 0.1, {"root.z": z0, "torso.pitch": -4, "head.nod": -12}, ease="smooth")
+    a.move(t + dur, 5 * F, _full("rest"), ease="smooth")
+    return t + dur + 5 * F
 
 
 # ------------------------------------------------------------------ helpers

@@ -380,6 +380,21 @@ Built for "Patrick vs the Grinch".
 - **Cast:** `grinch` (Santa's suit, green skin, no beard; made from santa's built avatar).
 - **Test:** `SET=north_pole python bounce/run.py bounce/scenes/bunnytest.py --fps 24 --sheet-only`.
 
+### Prison kit: the cell block, Gus and the Warden (2026-12-20)
+
+Built for "Follow the Guide".
+- **Set** `prison` (saved in `render/setlib/`): a long hall along x, barred cells on the back wall (y -8) at x -30,
+  -21, -12, -3, 6, 15, 24, 33 (doors open at cell x + 1.8; inside a cell stand at y -11), a railed upper tier, a
+  skylight, hanging lamps, a NO FOOD BEYOND THIS POINT sign. Look `hall_night` dims it and turns on red sirens.
+  Never shoot from behind (az 180 lands inside the cells) except a close shot from inside a cell.
+- **Props:** `cell_door` (slides: open at door x - 3.8, y -8.3; shut at door x, y -8), `bucket`, `hose` (yaw 90
+  lies across a walk along x), `keys` and `notebook` (hand).
+- **Verbs:** `laugh` (`"dur"`: hands on belly, head back, bouncing) and `clap` (`"dur"`).
+- **Giants:** a beat `"scale": {"warden": 1.6}` draws that person bigger (the check still sizes them normally).
+- **Cast:** `gus` (bald, beard, blue shirt with a GUS badge, rolled sleeves) and `warden` (navy uniform, gold
+  star). Their shirts are painted straight onto `body.png` (works without the Roblox app).
+- **Sound:** `"sfx"` entries take an optional 4th value, a length in seconds (`["fire_alarm", "w4", 0.6, 2.0]`).
+
 ## 4. Render
 
 ```

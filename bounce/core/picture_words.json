@@ -203,7 +203,8 @@
     "set:bedroom",
     "set:maze_deadend",
     "set:maze_exit",
-    "prop:door_leaf"
+    "prop:door_leaf",
+    "prop:cell door"
    ]
   },
   {
@@ -380,7 +381,8 @@
     "set:school_hall",
     "set:school_hall_night",
     "set:maze_hall",
-    "set:maze_deadend"
+    "set:maze_deadend",
+    "set:prison"
    ]
   },
   {
@@ -637,12 +639,15 @@
    "words": [
     "laugh",
     "laughed",
-    "laughing"
+    "laughing",
+    "giggled",
+    "snorted"
    ],
    "need": [
     "face:joy",
     "face:grin",
-    "face:happy"
+    "face:happy",
+    "verb:laugh"
    ]
   },
   {
@@ -787,7 +792,8 @@
    "need": [
     "verb:fly",
     "verb:land",
-    "creature:firefly"
+    "creature:firefly",
+    "verb:jump"
    ]
   },
   {
@@ -946,7 +952,8 @@
     "set:maze_deadend",
     "set:maze_exit",
     "set:maze_aerial",
-    "prop:maze_slab"
+    "prop:maze_slab",
+    "set:prison"
    ]
   },
   {
@@ -994,6 +1001,50 @@
     "verb:rock_race",
     "verb:run",
     "prop:finish_ribbon"
+   ]
+  },
+  {
+   "words": [
+    "prison",
+    "cell",
+    "cells",
+    "bars"
+   ],
+   "need": [
+    "set:prison"
+   ]
+  },
+  {
+   "words": [
+    "bucket"
+   ],
+   "need": [
+    "prop:bucket"
+   ]
+  },
+  {
+   "words": [
+    "hose"
+   ],
+   "need": [
+    "prop:hose"
+   ]
+  },
+  {
+   "words": [
+    "keys"
+   ],
+   "need": [
+    "held:keys",
+    "prop:keys"
+   ]
+  },
+  {
+   "words": [
+    "notes"
+   ],
+   "need": [
+    "held:notebook"
    ]
   }
  ]

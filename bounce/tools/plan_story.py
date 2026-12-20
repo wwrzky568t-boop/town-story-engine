@@ -475,6 +475,9 @@ def build_beat(plan, i):
             _sink_layer(actors[name])
             if BELLY:
                 girth_to(actors[name], 0.0, pl[3] / GIRTH_AT, 0.0)
+    for name, sc in (b.get("scale") or {}).items():    # "scale": {"warden": 1.6} = a giant (drawn bigger)
+        if name in actors:
+            actors[name].scale = float(sc)
     for name, st in (b.get("bugs") or {}).items():      # "bugs": {"lily": 2} = starts the beat at that bug stage
         if name in actors:
             actors[name].bug_start = float(st)
@@ -547,6 +550,12 @@ def build_beat(plan, i):
             A.look(a, t, turn=d.get("turn", 0.0), nod=d.get("nod", 0.0))
         elif verb == "nod":
             A.nod(a, t)
+        elif verb == "clap":                          # {"dur": 1.2}: claps
+            A.clap(a, t, dur=d.get("dur", 1.2), face=d.get("face", "happy"))
+            for k_ in range(int(d.get("dur", 1.2) * 4)):
+                S.effect(t + 0.22 + k_ * 0.25, "sfx", name="hit_soft_light", gain=0.25)
+        elif verb == "laugh":                         # {"dur": 1.6, "face": "grin"}: belly laugh, bouncing
+            A.laugh(a, t, dur=d.get("dur", 1.6), face=d.get("face", "grin"))
         elif verb == "shock":
             A.shock(a, t)
             reactions.append((t, a))
@@ -850,8 +859,9 @@ def build_beat(plan, i):
             crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid)
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
-    for name, tt, g in b.get("sfx", []):
-        S.effect(at(tt), "sfx", name=name, gain=g)
+    for sx in b.get("sfx", []):                     # [name, at, gain(, length s: trimmed with a fade)]
+        name, tt, g = sx[:3]
+        S.effect(at(tt), "sfx", name=name, gain=g, **({"dur": float(sx[3])} if len(sx) > 3 else {}))
     # shots
     group = list(actors.values())
     if b.get("shots"):

@@ -131,6 +131,10 @@ POSES = {
                "head.turn": 10, "torso.twist": 25},
     "wave": {"rarm.raise": -25, "rarm.swing": 162, "head.tilt": 10},
 }
+POSES["bow"] = {"torso.pitch": 40, "head.nod": 14, "arms.swing": (125, 125), "arms.raise": (-10, -10)}   # worship bow
+POSES["kneel"] = {"torso.pitch": 52, "head.nod": 18, "arms.swing": (140, 140), "arms.raise": (-14, -14)}  # deepest worship
+POSES["strain"] = {"torso.pitch": 16, "arms.swing": (35, 35), "arms.raise": (14, 14), "arms.twist": (-20, -20),
+                   "head.nod": 8}                                                      # trying (and failing) to bow
 POSES["ta-da"] = POSES["tada"] = POSES["both_arms_up"]
 POSES["carry"] = POSES["hold_forward"]
 

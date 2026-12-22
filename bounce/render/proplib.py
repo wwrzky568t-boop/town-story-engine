@@ -606,12 +606,151 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+def cake(k):
+    """A two-tier birthday cake on a plate: pink frosting, sprinkles, five lit candles, black pepper flecks."""
+    k.cyl(1.25, 0.1, (0, 0, 0.05), "#f8fafc", rough=0.4)                                     # plate
+    k.cyl(1.0, 0.65, (0, 0, 0.43), "#f9a8d4", rough=0.6)                                     # bottom tier
+    k.cyl(1.04, 0.12, (0, 0, 0.78), "#fdf2f8", rough=0.5)                                    # frosting rim
+    k.cyl(0.68, 0.5, (0, 0, 1.08), "#fbcfe8", rough=0.6)                                     # top tier
+    k.cyl(0.71, 0.1, (0, 0, 1.36), "#fdf2f8", rough=0.5)
+    rng = random.Random(7)
+    cols = ("#ef4444", "#facc15", "#22c55e", "#3b82f6", "#a855f7")
+    for i in range(26):                                                                     # sprinkles
+        a, r = rng.uniform(0, 2 * math.pi), rng.uniform(0.75, 0.98)
+        k.box((0.1, 0.04, 0.04), (math.cos(a) * r, math.sin(a) * r, 0.82), cols[i % 5], rot=(0, 0, rng.uniform(0, 180)),
+              bevel=0.0)
+    for i in range(30):                                                                     # pepper flecks
+        a, r = rng.uniform(0, 2 * math.pi), rng.uniform(0.0, 0.62)
+        k.box((0.06, 0.06, 0.03), (math.cos(a) * r, math.sin(a) * r, 1.41), "#1f2937", bevel=0.0)
+    for i in range(5):                                                                      # candles + flames
+        a = 2 * math.pi * i / 5 + 0.3
+        x, y = math.cos(a) * 0.42, math.sin(a) * 0.42
+        k.cyl(0.06, 0.5, (x, y, 1.65), cols[i], rough=0.5)
+        k.sphere(0.09, (x, y, 1.98), "#fde047", scale=(1, 1, 1.7), emit=6.0)
+
+
+def pepper_cloud(k):
+    """A big puff of black pepper in the air (dark specks around a grey haze), centred ~2 studs up."""
+    rng = random.Random(11)
+    for i in range(9):                                                                      # grey haze puffs
+        k.sphere(rng.uniform(0.55, 0.95), (rng.uniform(-1.3, 1.3), rng.uniform(-0.8, 0.8), 2.0 + rng.uniform(-0.7, 0.7)),
+                 "#9ca3af", rough=0.95)
+    for i in range(70):                                                                     # pepper specks
+        k.box((0.13, 0.13, 0.13), (rng.uniform(-2.0, 2.0), rng.uniform(-1.3, 1.3), 2.0 + rng.uniform(-1.4, 1.4)),
+              "#111827", rot=(rng.uniform(0, 90), rng.uniform(0, 90), 0), rough=0.9, bevel=0.0)
+
+
+def _lettuce(k, leaf, dark):
+    rng = random.Random(5)
+    k.sphere(0.42, (0, 0, 0.45), dark, scale=(1, 1, 0.9), rough=0.7)                        # heart
+    for i in range(9):                                                                      # floppy leaves
+        a = 2 * math.pi * i / 9 + rng.uniform(-0.2, 0.2)
+        o = k.sphere(0.42, (math.cos(a) * 0.36, math.sin(a) * 0.36, 0.42 + rng.uniform(-0.05, 0.12)), leaf,
+                     scale=(1.05, 0.35, 0.95), rough=0.65)
+        o.rotation_euler = (math.radians(rng.uniform(-25, 25)), 0, a + math.pi / 2)
+
+
+def lettuce(k):
+    """One floppy head of lettuce, ~1 stud wide (held in a hand)."""
+    _lettuce(k, "#86d957", "#4fa83a")
+
+
+def lettuce_gold(k):
+    """The mayor's golden lettuce: shiny and glowing a little."""
+    _lettuce(k, "#facc15", "#d4a20b")
+    k.sphere(0.12, (0.3, 0.3, 0.95), "#fff7cc", emit=4.0)
+
+
+def carrot_cake(k):
+    """A round orange carrot cake with white frosting and little carrots on top."""
+    k.cyl(1.25, 0.1, (0, 0, 0.05), "#f8fafc", rough=0.4)                                     # plate
+    k.cyl(1.0, 0.9, (0, 0, 0.55), "#c9772e", rough=0.7)                                      # cake
+    k.cyl(1.03, 0.16, (0, 0, 1.06), "#fffaf0", rough=0.5)                                    # frosting
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        x, y = math.cos(a) * 0.62, math.sin(a) * 0.62
+        k.cyl(0.09, 0.34, (x, y, 1.27), "#f97316", r2=0.02, rough=0.5)                       # carrot
+        k.box((0.05, 0.05, 0.16), (x, y, 1.48), "#22c55e", bevel=0.0)                         # carrot top
+
+
+def crown(k):
+    """A gold crown with red gems, ~1.3 wide (sits on a head)."""
+    gold = "#fbbf24"
+    k.cyl(0.62, 0.32, (0, 0, 0.16), gold, rough=0.25)
+    for i in range(6):
+        a = 2 * math.pi * i / 6
+        k.box((0.32, 0.12, 0.42), (math.cos(a) * 0.58, math.sin(a) * 0.58, 0.5), gold, rot=(0, 0, math.degrees(a) + 90),
+              rough=0.25, bevel=0.03)
+        k.sphere(0.07, (math.cos(a) * 0.58, math.sin(a) * 0.58, 0.76), "#fde68a", emit=2.0)
+        k.sphere(0.08, (math.cos(a + 0.52) * 0.64, math.sin(a + 0.52) * 0.64, 0.18), "#dc2626", rough=0.2)
+
+
+
+def tree(k):
+    """A big round park tree (~10.5 tall) with a thick branch out front (top at z 3.0, tip 3.3 in front)."""
+    k.cyl(0.55, 6.0, (0, 0, 3.0), "#7a5232", rough=0.9)                                     # trunk
+    k.box((0.55, 3.4, 0.4), (0, 1.6, 2.8), "#6b4628", rough=0.9)                              # front branch (top z 3.0)
+    rng = random.Random(3)
+    for i in range(9):                                                                      # leafy canopy
+        a = 2 * math.pi * i / 9
+        k.sphere(rng.uniform(1.6, 2.2), (math.cos(a) * 1.9, math.sin(a) * 1.5 - 0.6, 7.6 + rng.uniform(-0.6, 0.9)),
+                 "#4caf50" if i % 2 else "#3f9a45", rough=0.9)
+    k.sphere(2.4, (0, -0.4, 9.0), "#46a74b", rough=0.9)
+
+
+
+def fridge(k):
+    """A tall white kitchen fridge (2.6 wide, 6.4 tall) with two doors and silver handles, magnets on top door."""
+    k.box((2.6, 2.2, 6.4), (0, 0, 3.2), "#f4f6f8", rough=0.3, bevel=0.12)
+    k.box((2.62, 0.06, 0.06), (0, 1.12, 4.3), "#9ca3af", bevel=0.0)                         # door gap
+    for z0, z1 in ((4.6, 5.9), (1.0, 3.9)):
+        k.box((0.12, 0.14, z1 - z0), (0.95, 1.2, (z0 + z1) / 2), "#c0c6ce", rough=0.2, bevel=0.04)   # handles
+    for i, c in enumerate(("#ef4444", "#3b82f6", "#facc15")):
+        k.box((0.3, 0.06, 0.3), (-0.8 + i * 0.45, 1.13, 5.4 - (i % 2) * 0.4), c, bevel=0.03)
+
+
+
+def gift(k):
+    """A wrapped present (1.3 cube): red paper, gold ribbon both ways, a big bow on top."""
+    k.box((1.3, 1.3, 1.1), (0, 0, 0.55), "#dc2626", rough=0.45, bevel=0.06)
+    k.box((1.34, 0.22, 1.14), (0, 0, 0.55), "#facc15", rough=0.3, bevel=0.02)
+    k.box((0.22, 1.34, 1.14), (0, 0, 0.55), "#facc15", rough=0.3, bevel=0.02)
+    for sx in (-1, 1):
+        o = k.sphere(0.26, (sx * 0.22, 0, 1.22), "#fde047", scale=(1.2, 0.55, 0.8), rough=0.3)
+        o.rotation_euler = (0, math.radians(sx * -25), 0)
+
+
+def candy_cane(k):
+    """A held candy cane, ~1.6 long, red and white stripes, hook on top."""
+    for i in range(6):
+        k.cyl(0.09, 0.22, (0, 0, 0.12 + i * 0.22), "#e0242c" if i % 2 else "#ffffff", rough=0.35)
+    for i in range(4):
+        a = math.radians(i * 55)
+        k.sphere(0.1, (0.22 - 0.22 * math.cos(a), 0, 1.35 + 0.22 * math.sin(a)), "#e0242c" if i % 2 else "#ffffff",
+                 rough=0.35)
+
+
+def roof(k):
+    """A snowy house roof top (16 wide) with a brick chimney: something to stand on at night (top ridge z ~4.2)."""
+    for sy in (-1, 1):
+        o = k.box((16.0, 4.4, 0.4), (0, sy * 1.6, 2.6), "#5b3a29", rough=0.8, bevel=0.05)
+        o.rotation_euler = (math.radians(sy * -40), 0, 0)
+        o2 = k.box((16.1, 4.4, 0.18), (0, sy * 1.67, 2.86), "#f8fbff", rough=0.6, bevel=0.03)   # snow
+        o2.rotation_euler = (math.radians(sy * -40), 0, 0)
+    k.box((15.0, 6.0, 2.2), (0, 0, 1.1), "#c8b89a", rough=0.8, bevel=0.02)                  # wall below
+    k.box((1.4, 1.4, 2.6), (4.5, -0.6, 4.3), "#9a3b2c", rough=0.8, bevel=0.04)               # chimney
+    k.box((1.6, 1.6, 0.25), (4.5, -0.6, 5.65), "#f8fbff", rough=0.6, bevel=0.03)
+    rng = random.Random(9)
+    for i in range(10):                                                                     # fairy lights
+        k.sphere(0.12, (-7 + i * 1.55, 3.1, 1.95), ("#ef4444", "#22c55e", "#facc15", "#3b82f6")[i % 4], emit=5.0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cake pepper_cloud lettuce lettuce_gold carrot_cake crown tree fridge gift candy_cane roof").split()}
 
 
 def build(name, parent=None):

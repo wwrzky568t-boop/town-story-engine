@@ -1,0 +1,3146 @@
+{
+ "cast": {
+  "me": "jax",
+  "lily": "lily",
+  "mom": "mom",
+  "dad": "dad",
+  "grandma": "grandma",
+  "grandpa": "teacher",
+  "fogg": "fogg",
+  "mayor": "mayor",
+  "theo": "theo",
+  "mia": "mia",
+  "kai": "kai",
+  "zoe": "zoe",
+  "ben": "ben"
+ },
+ "beats": [
+  {
+   "text": "In this town, if you sneeze, you turn into a pigeon.",
+   "set": "school_front",
+   "place": {
+    "theo": [
+     0,
+     -3.5,
+     0
+    ],
+    "mia": [
+     -4,
+     -2.5,
+     0
+    ],
+    "kai": [
+     4,
+     -3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "walk",
+     "to": [
+      0,
+      3.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "walk",
+     "to": [
+      -4,
+      4.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "walk",
+     "to": [
+      4,
+      4
+     ],
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sneeze",
+     "at": "w5",
+     "poof": true
+    },
+    {
+     "who": "theo",
+     "do": "turkey",
+     "id": "p0",
+     "at": "w5+0.3"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "p0",
+     "at": "theo",
+     "style": "pigeon",
+     "scale": 0.8,
+     "show": "w5+0.3",
+     "trail": "theo"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bird",
+     "w5+0.35",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "theo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "Our mailman sneezed on his route.",
+   "set": "driveway",
+   "place": {
+    "fogg": [
+     0,
+     5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "fogg",
+     "do": "hold",
+     "item": "mailbag",
+     "at": 0,
+     "until": "w2+0.3"
+    },
+    {
+     "who": "fogg",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "fogg",
+     "do": "sneeze",
+     "at": "w2+0.1",
+     "poof": true
+    },
+    {
+     "who": "fogg",
+     "do": "turkey",
+     "id": "pf",
+     "at": "w2+0.4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pf",
+     "at": [
+      0,
+      5,
+      0
+     ],
+     "style": "pigeon:cap",
+     "scale": 0.8,
+     "show": "w2+0.4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "mailbag",
+     "pos": [
+      1.6,
+      5.6,
+      0
+     ],
+     "yaw": 20,
+     "show": "w2+0.4"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bird",
+     "w2+0.45",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "fogg",
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "He still delivers. Just slower.",
+   "set": "driveway",
+   "place": {},
+   "turkeys": [
+    {
+     "id": "pf",
+     "at": [
+      -1.5,
+      5,
+      -90
+     ],
+     "style": "pigeon:cap",
+     "scale": 0.8,
+     "walk": [
+      [
+       0,
+       1.5,
+       5
+      ]
+     ],
+     "speed": 1.4,
+     "pecks": [
+      "w3"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "mailbag",
+     "pos": [
+      0.2,
+      6.6,
+      0
+     ],
+     "yaw": 20,
+     "path": [
+      [
+       0,
+       0.2,
+       6.6,
+       20
+      ],
+      [
+       "w4+0.4",
+       2.2,
+       6.6,
+       20
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 5.5,
+      "yaw": 0
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Grandpa sneezed at his own wedding.",
+   "set": "park",
+   "place": {
+    "grandpa": [
+     -1.8,
+     1,
+     0
+    ],
+    "grandma": [
+     1.8,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "face": "love",
+     "at": 0
+    },
+    {
+     "who": "grandpa",
+     "do": "sneeze",
+     "at": "w1+0.2",
+     "poof": true
+    },
+    {
+     "who": "grandpa",
+     "do": "turkey",
+     "id": "pg",
+     "at": "w1+0.5"
+    },
+    {
+     "who": "grandma",
+     "do": "shock",
+     "at": "w1+0.6"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pg",
+     "at": [
+      -1.8,
+      1,
+      0
+     ],
+     "style": "pigeon:bowtie",
+     "scale": 0.8,
+     "show": "w1+0.5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "wedding_arch",
+     "pos": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bird",
+     "w1+0.55",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "grandpa",
+      "grandma"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Grandma married him anyway.",
+   "set": "park",
+   "place": {
+    "grandma": [
+     1.8,
+     1,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "face",
+     "face": "love",
+     "at": 0
+    },
+    {
+     "who": "grandma",
+     "do": "hop",
+     "at": "w1"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pg",
+     "at": [
+      -1.8,
+      1,
+      25
+     ],
+     "style": "pigeon:bowtie",
+     "scale": 0.8,
+     "pecks": [
+      "w2"
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "JUST MARRIED",
+     "pos": [
+      0,
+      -1,
+      5.9
+     ],
+     "show": "w1",
+     "size": 0.5,
+     "color": "#f9a8d4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "wedding_arch",
+     "pos": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w1",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grandma",
+     "size": "medium",
+     "height": "chest",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "There's only one cure. Someone has to say, \"Bless you.\"",
+   "set": "park",
+   "place": {
+    "zoe": [
+     -2.4,
+     4,
+     -35
+    ],
+    "ben": [
+     2.6,
+     4,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "point",
+     "xy": [
+      2.4,
+      4
+     ],
+     "at": "w8",
+     "face": "joy"
+    },
+    {
+     "who": "ben",
+     "do": "unturkey",
+     "id": "pb",
+     "at": "w9"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "joy",
+     "at": "w9"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pb",
+     "at": [
+      2.6,
+      4,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.8,
+     "hide": "w9",
+     "pecks": [
+      "w2"
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "\"BLESS YOU!\"",
+     "over": "zoe",
+     "show": "w8",
+     "size": 0.8
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 2.4,
+      "y": 4,
+      "yaw": 0
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 10
+    },
+    {
+     "at": "w4",
+     "on": [
+      "zoe",
+      "ben"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "But Mayor Pecks made \"bless you\" illegal.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "point",
+     "face": "evil",
+     "at": "w3"
+    }
+   ],
+   "signs": [
+    {
+     "text": "NO \"BLESS YOU\"",
+     "pos": [
+      0,
+      2,
+      7.0
+     ],
+     "show": "w6",
+     "color": "#ef4444",
+     "size": 0.55
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "pos": [
+      1.6,
+      3.6,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "flash": [
+    [
+     "w6",
+     0.4,
+     "#ef4444"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "He says pigeons don't complain.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "smug",
+     "at": 0
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "f0",
+     "at": [
+      -2.6,
+      3.8,
+      30
+     ],
+     "style": "pigeon",
+     "scale": 0.4,
+     "pecks": [
+      "w1"
+     ]
+    },
+    {
+     "id": "f1",
+     "at": [
+      2.8,
+      4.2,
+      -40
+     ],
+     "style": "pigeon",
+     "scale": 0.4,
+     "pecks": [
+      "w2"
+     ]
+    },
+    {
+     "id": "f2",
+     "at": [
+      -1.2,
+      5.4,
+      10
+     ],
+     "style": "pigeon",
+     "scale": 0.4,
+     "pecks": [
+      "w3"
+     ]
+    },
+    {
+     "id": "f3",
+     "at": [
+      1.6,
+      5.8,
+      -20
+     ],
+     "style": "pigeon",
+     "scale": 0.4,
+     "pecks": [
+      "w4"
+     ]
+    },
+    {
+     "id": "f4",
+     "at": [
+      -3.6,
+      5.6,
+      60
+     ],
+     "style": "pigeon",
+     "scale": 0.4,
+     "pecks": [
+      "w1"
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bird",
+     "w2",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 3.6,
+      "yaw": 0
+     },
+     "size": "medium",
+     "height": "high",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Bad news for me. I'm allergic to everything.",
+   "set": "park",
+   "place": {
+    "me": [
+     0,
+     5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.twist": 38,
+      "head.nod": 6
+     },
+     "at": "w4",
+     "face": "pain"
+    }
+   ],
+   "signs": [
+    {
+     "text": "ALLERGIC TO: EVERYTHING",
+     "over": "me",
+     "show": "w5",
+     "size": 0.42
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Grass. Dust. My own homework.",
+   "set": "park",
+   "place": {
+    "me": [
+     0,
+     5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.twist": 38,
+      "head.nod": 6
+     },
+     "at": 0,
+     "face": "pain"
+    },
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "homework",
+     "at": "w2"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "teary",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "ground",
+     "az": 30
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "I haven't sneezed in six years.",
+   "set": "bedroom",
+   "place": {
+    "me": [
+     0,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.twist": 38,
+      "head.nod": 6
+     },
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "signs": [
+    {
+     "text": "2,190 DAYS",
+     "pos": [
+      0,
+      2,
+      6.9
+     ],
+     "show": "w4",
+     "size": 0.9
+    },
+    {
+     "text": "WITHOUT A SNEEZE",
+     "pos": [
+      0,
+      2,
+      6.1
+     ],
+     "show": "w4",
+     "size": 0.45,
+     "color": "#ffffff"
+    }
+   ],
+   "not_shown": {
+    "sneezed": "the line says I have NOT sneezed"
+   },
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Then came my little sister's birthday.",
+   "set": "birthday_room",
+   "place": {
+    "mom": [
+     -8,
+     -10,
+     0
+    ],
+    "lily": [
+     0,
+     -10,
+     0
+    ],
+    "dad": [
+     8,
+     -10,
+     0
+    ],
+    "me": [
+     12.2,
+     -6.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair1",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sit",
+     "on": "chair3",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair5",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "HAPPY BIRTHDAY!",
+     "pos": [
+      0,
+      -8,
+      7.4
+     ],
+     "show": "w4",
+     "size": 0.5,
+     "color": "#f9a8d4"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w4",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "The mayor sent her a cake. A pepper cake.",
+   "set": "birthday_room",
+   "place": {
+    "mom": [
+     -8,
+     -10,
+     0
+    ],
+    "lily": [
+     0,
+     -10,
+     0
+    ],
+    "dad": [
+     8,
+     -10,
+     0
+    ],
+    "me": [
+     12.2,
+     -6.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair1",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sit",
+     "on": "chair3",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair5",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w7"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0,
+     "name": "cake"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "FROM: THE MAYOR",
+     "pos": [
+      2.0,
+      -6.0,
+      5.9
+     ],
+     "show": "w1",
+     "size": 0.3,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cake",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w7"
+    }
+   ]
+  },
+  {
+   "text": "She took one big breath to blow out the candles.",
+   "set": "birthday_room",
+   "place": {
+    "mom": [
+     -8,
+     -10,
+     0
+    ],
+    "lily": [
+     0,
+     -10,
+     0
+    ],
+    "dad": [
+     8,
+     -10,
+     0
+    ],
+    "me": [
+     12.2,
+     -6.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair1",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sit",
+     "on": "chair3",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair5",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w1",
+     "face": "joy",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.raise": [
+       22,
+       22
+      ]
+     }
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w6",
+     "face": "blushing",
+     "pose": {
+      "head.nod": 14,
+      "torso.pitch": 26
+     }
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    },
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": "dining_table",
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.6,
+     "show": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w7",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w6",
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Achoo. Pigeon.",
+   "set": "birthday_room",
+   "place": {
+    "mom": [
+     -8,
+     -10,
+     0
+    ],
+    "lily": [
+     0,
+     -10,
+     0
+    ],
+    "dad": [
+     8,
+     -10,
+     0
+    ],
+    "me": [
+     12.2,
+     -6.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair1",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sit",
+     "on": "chair3",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair5",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sneeze",
+     "at": "w0+0.1",
+     "poof": true
+    },
+    {
+     "who": "lily",
+     "do": "turkey",
+     "id": "pl",
+     "at": "w1"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05,
+     "show": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    },
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": "dining_table",
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bird",
+     "w1+0.05",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Mom leaned in. Achoo. Pigeon.",
+   "set": "birthday_room",
+   "place": {
+    "mom": [
+     -8,
+     -10,
+     0
+    ],
+    "lily": [
+     0,
+     -10,
+     0
+    ],
+    "dad": [
+     8,
+     -10,
+     0
+    ],
+    "me": [
+     12.2,
+     -6.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair1",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sit",
+     "on": "chair3",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair5",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 24,
+      "head.nod": 8
+     },
+     "at": "w1"
+    },
+    {
+     "who": "mom",
+     "do": "sneeze",
+     "at": "w3+0.1",
+     "poof": true
+    },
+    {
+     "who": "mom",
+     "do": "turkey",
+     "id": "pm",
+     "at": "w4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pm",
+     "at": [
+      -6.4,
+      -6.3,
+      10
+     ],
+     "style": "pigeon:bow",
+     "scale": 0.8,
+     "z": 3.05,
+     "show": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    },
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": "dining_table",
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bird",
+     "w4+0.05",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "Dad said, \"Nobody panic.\" Achoo. Pigeon.",
+   "set": "birthday_room",
+   "place": {
+    "mom": [
+     -8,
+     -10,
+     0
+    ],
+    "lily": [
+     0,
+     -10,
+     0
+    ],
+    "dad": [
+     8,
+     -10,
+     0
+    ],
+    "me": [
+     12.2,
+     -6.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair1",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sit",
+     "on": "chair3",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair5",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "sneeze",
+     "at": "w4+0.1",
+     "poof": true
+    },
+    {
+     "who": "dad",
+     "do": "turkey",
+     "id": "pd",
+     "at": "w5"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pm",
+     "at": [
+      -6.4,
+      -6.3,
+      10
+     ],
+     "style": "pigeon:bow",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pd",
+     "at": [
+      6.2,
+      -6.3,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.8,
+     "z": 3.05,
+     "show": "w5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    },
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": "dining_table",
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bird",
+     "w5+0.05",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    }
+   ]
+  },
+  {
+   "text": "My whole family, gone in three sneezes.",
+   "set": "birthday_room",
+   "place": {
+    "mom": [
+     -8,
+     -10,
+     0
+    ],
+    "lily": [
+     0,
+     -10,
+     0
+    ],
+    "dad": [
+     8,
+     -10,
+     0
+    ],
+    "me": [
+     12.2,
+     -6.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair1",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sit",
+     "on": "chair3",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair5",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.twist": 38,
+      "head.nod": 6
+     },
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05,
+     "pecks": [
+      "w1"
+     ]
+    },
+    {
+     "id": "pm",
+     "at": [
+      -6.4,
+      -6.3,
+      10
+     ],
+     "style": "pigeon:bow",
+     "scale": 0.8,
+     "z": 3.05,
+     "pecks": [
+      "w2"
+     ]
+    },
+    {
+     "id": "pd",
+     "at": [
+      6.2,
+      -6.3,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.8,
+     "z": 3.05,
+     "pecks": [
+      "w3"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    },
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": "dining_table",
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": -6.3,
+      "yaw": 0
+     },
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "Then the mayor walked in, smiling.",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     3.5,
+     -0.5,
+     -45
+    ],
+    "mayor": [
+     14,
+     1.5,
+     104
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "walk",
+     "to": [
+      9.5,
+      0.5
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "evil",
+     "at": "w5"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.twist": 38,
+      "head.nod": 6
+     },
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pm",
+     "at": [
+      -6.4,
+      -6.3,
+      10
+     ],
+     "style": "pigeon:bow",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pd",
+     "at": [
+      6.2,
+      -6.3,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.8,
+     "z": 3.05
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "\"One bless you,\" he said, \"and you go to jail.\"",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     3.5,
+     -0.5,
+     -45
+    ],
+    "mayor": [
+     9.5,
+     0.5,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "evil",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "point",
+     "xy": [
+      3.5,
+      -0.5
+     ],
+     "at": "w5",
+     "face": "evil"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.twist": 38,
+      "head.nod": 6
+     },
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pm",
+     "at": [
+      -6.4,
+      -6.3,
+      10
+     ],
+     "style": "pigeon:bow",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pd",
+     "at": [
+      6.2,
+      -6.3,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.8,
+     "z": 3.05
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "JAIL",
+     "pos": [
+      9.5,
+      0.5,
+      7.0
+     ],
+     "show": "w9",
+     "color": "#ef4444"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "My nose was burning. My eyes were watering.",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     3.5,
+     -0.5,
+     -45
+    ],
+    "mayor": [
+     9.5,
+     0.5,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.twist": 38,
+      "head.nod": 6
+     },
+     "at": 0,
+     "face": "pain"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "teary",
+     "at": "w4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pm",
+     "at": [
+      -6.4,
+      -6.3,
+      10
+     ],
+     "style": "pigeon:bow",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pd",
+     "at": [
+      6.2,
+      -6.3,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.8,
+     "z": 3.05
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "But I've held in sneezes for six years.",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     3.5,
+     -0.5,
+     -45
+    ],
+    "mayor": [
+     9.5,
+     0.5,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.twist": 38,
+      "head.nod": 6
+     },
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "angry",
+     "at": "w2"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "neutral",
+     "face": "smug",
+     "at": "w5"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pm",
+     "at": [
+      -6.4,
+      -6.3,
+      10
+     ],
+     "style": "pigeon:bow",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pd",
+     "at": [
+      6.2,
+      -6.3,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.8,
+     "z": 3.05
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "2,190 DAYS",
+     "pos": [
+      3.5,
+      -0.5,
+      6.7
+     ],
+     "show": "w5",
+     "size": 0.55
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "punch": "w2"
+    }
+   ]
+  },
+  {
+   "text": "I picked up the cake. And I blew.",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     3.5,
+     -0.5,
+     -45
+    ],
+    "mayor": [
+     9.5,
+     0.5,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "cake",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": {
+      "head.nod": 12,
+      "torso.pitch": 16,
+      "rarm.swing": 80
+     },
+     "at": "w7",
+     "face": "smug"
+    }
+   ],
+   "props": [
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": null,
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.6,
+     "pos": [
+      5.5,
+      0,
+      2.2
+     ],
+     "show": "w7",
+     "path": [
+      [
+       "w7",
+       5.5,
+       -1.6,
+       0,
+       2.2
+      ],
+      [
+       "w7+0.6",
+       8.5,
+       -1.4,
+       0,
+       2.6
+      ]
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pm",
+     "at": [
+      -6.4,
+      -6.3,
+      10
+     ],
+     "style": "pigeon:bow",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pd",
+     "at": [
+      6.2,
+      -6.3,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.8,
+     "z": 3.05
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w7",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    },
+    {
+     "at": "w6",
+     "on": [
+      "me",
+      "mayor"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 30
+    }
+   ]
+  },
+  {
+   "text": "Pepper everywhere.",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     3.5,
+     -0.5,
+     -45
+    ],
+    "mayor": [
+     9.5,
+     0.5,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": null,
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.9,
+     "pos": [
+      6.4,
+      -2.6,
+      2.6
+     ]
+    },
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": null,
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.9,
+     "pos": [
+      12.8,
+      -1.8,
+      3.2
+     ]
+    },
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": null,
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.9,
+     "pos": [
+      7.5,
+      -3.2,
+      5.2
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "The mayor's nose twitched.",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     3.5,
+     -0.5,
+     -45
+    ],
+    "mayor": [
+     9.5,
+     0.5,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w3",
+     "face": "pain",
+     "pose": {
+      "head.nod": -30,
+      "torso.pitch": -14,
+      "arms.swing": [
+       38,
+       38
+      ],
+      "arms.raise": [
+       14,
+       14
+      ]
+     }
+    }
+   ],
+   "props": [
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": null,
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.9,
+     "pos": [
+      6.4,
+      -2.6,
+      2.6
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Achoo. Pigeon.",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     3.5,
+     -0.5,
+     -45
+    ],
+    "mayor": [
+     9.5,
+     0.5,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "sneeze",
+     "at": "w0+0.1",
+     "poof": true
+    },
+    {
+     "who": "mayor",
+     "do": "turkey",
+     "id": "pmy",
+     "at": "w1"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pmy",
+     "at": [
+      9.5,
+      0.5,
+      -80
+     ],
+     "style": "pigeon:sash+tophat",
+     "scale": 0.85,
+     "show": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "pepper_cloud",
+     "name": "pepper",
+     "on": null,
+     "x": 2.8,
+     "y": -6.0,
+     "scale": 0.9,
+     "pos": [
+      6.4,
+      -2.6,
+      2.6
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "bird",
+     "w1+0.05",
+     0.7
+    ]
+   ],
+   "flash": [
+    [
+     "w1",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Then I said it. Bless you. Bless you. Bless you.",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     0,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      -1.9,
+      -6.3
+     ],
+     "at": "w4",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      -6.4,
+      -6.3
+     ],
+     "at": "w6",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      6.2,
+      -6.3
+     ],
+     "at": "w8",
+     "face": "joy"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pm",
+     "at": [
+      -6.4,
+      -6.3,
+      10
+     ],
+     "style": "pigeon:bow",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pd",
+     "at": [
+      6.2,
+      -6.3,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.8,
+     "z": 3.05
+    },
+    {
+     "id": "pmy",
+     "at": [
+      9.5,
+      1.5,
+      -80
+     ],
+     "style": "pigeon:sash+tophat",
+     "scale": 0.85
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "\"BLESS YOU!\"",
+     "pos": [
+      0,
+      -1.2,
+      6.6
+     ],
+     "show": "w4",
+     "size": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Pop, pop, pop.",
+   "set": "birthday_room",
+   "place": {
+    "mom": [
+     -8,
+     -10,
+     0
+    ],
+    "lily": [
+     0,
+     -10,
+     0
+    ],
+    "dad": [
+     8,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair1",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "sit",
+     "on": "chair3",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair5",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "unturkey",
+     "id": "pl",
+     "at": "w0"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "joy",
+     "at": "w0"
+    },
+    {
+     "who": "mom",
+     "do": "unturkey",
+     "id": "pm",
+     "at": "w1"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "unturkey",
+     "id": "pd",
+     "at": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pl",
+     "at": [
+      -1.9,
+      -6.3,
+      0
+     ],
+     "style": "pigeon:party",
+     "scale": 0.8,
+     "z": 3.05,
+     "hide": "w0"
+    },
+    {
+     "id": "pm",
+     "at": [
+      -6.4,
+      -6.3,
+      10
+     ],
+     "style": "pigeon:bow",
+     "scale": 0.8,
+     "z": 3.05,
+     "hide": "w1"
+    },
+    {
+     "id": "pd",
+     "at": [
+      6.2,
+      -6.3,
+      -10
+     ],
+     "style": "pigeon",
+     "scale": 0.8,
+     "z": 3.05,
+     "hide": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1-0.05",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2-0.05",
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "My family was back.",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     2,
+     0,
+     0
+    ],
+    "lily": [
+     -2,
+     0.3,
+     0
+    ],
+    "mom": [
+     -6,
+     -0.4,
+     0
+    ],
+    "dad": [
+     6,
+     -0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "cake",
+     "on": "dining_table",
+     "x": 2.0,
+     "y": -6.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w1",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "dad"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "The mayor? Still a pigeon.",
+   "set": "birthday_room",
+   "place": {},
+   "turkeys": [
+    {
+     "id": "pmy",
+     "at": [
+      9.5,
+      1.5,
+      -30
+     ],
+     "style": "pigeon:sash+tophat",
+     "scale": 0.85,
+     "pecks": [
+      "w3"
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 9.5,
+      "y": 1.5,
+      "yaw": -30
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "He hasn't complained once.",
+   "set": "birthday_room",
+   "place": {
+    "me": [
+     4.5,
+     -1.5,
+     0
+    ],
+    "lily": [
+     0.3,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w1"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "pmy",
+     "at": [
+      9.5,
+      1.5,
+      -30
+     ],
+     "style": "pigeon:sash+tophat",
+     "scale": 0.85,
+     "pecks": [
+      "w1",
+      "w3"
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "coo.",
+     "pos": [
+      9.5,
+      1.5,
+      4.6
+     ],
+     "show": "w3",
+     "size": 0.6,
+     "color": "#ffffff"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "lily"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  }
+ ],
+ "key_words": [
+  "sneeze",
+  "pigeon",
+  "achoo",
+  "bless",
+  "illegal",
+  "pepper",
+  "jail",
+  "everything",
+  "complained"
+ ]
+}

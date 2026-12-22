@@ -576,7 +576,8 @@
    ],
    "need": [
     "bug:antennae",
-    "verb:pop"
+    "verb:pop",
+    "verb:unturkey"
    ]
   },
   {
@@ -605,7 +606,8 @@
    ],
    "need": [
     "verb:walk",
-    "verb:run"
+    "verb:run",
+    "verb:backwards"
    ]
   },
   {
@@ -787,7 +789,8 @@
    "need": [
     "verb:fly",
     "verb:land",
-    "creature:firefly"
+    "creature:firefly",
+    "verb:launch"
    ]
   },
   {
@@ -994,6 +997,269 @@
     "verb:rock_race",
     "verb:run",
     "prop:finish_ribbon"
+   ]
+  },
+  {
+   "words": [
+    "frita"
+   ],
+   "need": [
+    "creature:frita"
+   ]
+  },
+  {
+   "words": [
+    "bow",
+    "bowed",
+    "bowing",
+    "bows",
+    "worship",
+    "worships",
+    "worshipped",
+    "kneel",
+    "knees"
+   ],
+   "need": [
+    "pose:bow",
+    "pose:kneel",
+    "pose:strain"
+   ]
+  },
+  {
+   "words": [
+    "cake",
+    "cakes",
+    "candle",
+    "candles"
+   ],
+   "need": [
+    "prop:cake",
+    "held:cake",
+    "prop:carrot_cake",
+    "held:carrot_cake"
+   ]
+  },
+  {
+   "words": [
+    "pepper"
+   ],
+   "need": [
+    "prop:cake",
+    "prop:pepper_cloud",
+    "held:cake"
+   ]
+  },
+  {
+   "words": [
+    "sneeze",
+    "sneezed",
+    "sneezes",
+    "sneezing",
+    "achoo"
+   ],
+   "need": [
+    "verb:sneeze",
+    "creature:pigeon"
+   ]
+  },
+  {
+   "words": [
+    "blew",
+    "blow"
+   ],
+   "need": [
+    "prop:pepper_cloud",
+    "prop:cake",
+    "held:cake"
+   ]
+  },
+  {
+   "words": [
+    "birthday"
+   ],
+   "need": [
+    "prop:cake",
+    "held:cake"
+   ]
+  },
+  {
+   "words": [
+    "mailman",
+    "mail"
+   ],
+   "need": [
+    "prop:mailbag",
+    "held:mailbag",
+    "creature:pigeon:cap"
+   ]
+  },
+  {
+   "words": [
+    "bunny",
+    "bunnies",
+    "hare",
+    "rabbit",
+    "patrick",
+    "patrick's"
+   ],
+   "need": [
+    "creature:hare"
+   ]
+  },
+  {
+   "words": [
+    "lettuce"
+   ],
+   "need": [
+    "held:lettuce",
+    "held:lettuce_gold",
+    "prop:lettuce",
+    "prop:lettuce_gold"
+   ]
+  },
+  {
+   "words": [
+    "launch",
+    "launches",
+    "launched",
+    "launching"
+   ],
+   "need": [
+    "verb:launch"
+   ]
+  },
+  {
+   "words": [
+    "crown",
+    "crowned"
+   ],
+   "need": [
+    "prop:crown",
+    "held:crown"
+   ]
+  },
+  {
+   "words": [
+    "tree",
+    "trees"
+   ],
+   "need": [
+    "set:park",
+    "set:playground"
+   ]
+  },
+  {
+   "words": [
+    "blink",
+    "blinks",
+    "blinked"
+   ],
+   "need": [
+    "creature:hare:blink"
+   ]
+  },
+  {
+   "words": [
+    "stare",
+    "stared",
+    "stares",
+    "staring"
+   ],
+   "need": [
+    "creature:hare",
+    "face:stare",
+    "face:shock"
+   ]
+  },
+  {
+   "words": [
+    "fridge",
+    "refrigerator"
+   ],
+   "need": [
+    "prop:fridge"
+   ]
+  },
+  {
+   "words": [
+    "threw",
+    "throw",
+    "throws"
+   ],
+   "need": [
+    "verb:throw",
+    "prop:lettuce",
+    "held:lettuce"
+   ]
+  },
+  {
+   "words": [
+    "principal"
+   ],
+   "need": [
+    "prop:sign",
+    "sign",
+    "set:school_front",
+    "set:school_hall"
+   ]
+  },
+  {
+   "words": [
+    "present",
+    "presents",
+    "gift",
+    "gifts",
+    "wrapped"
+   ],
+   "need": [
+    "prop:gift",
+    "held:gift"
+   ]
+  },
+  {
+   "words": [
+    "candy",
+    "cane",
+    "canes"
+   ],
+   "need": [
+    "held:candy_cane",
+    "prop:candy_cane"
+   ]
+  },
+  {
+   "words": [
+    "roof"
+   ],
+   "need": [
+    "prop:roof"
+   ]
+  },
+  {
+   "words": [
+    "hat"
+   ],
+   "need": [
+    "creature:hare:santa"
+   ]
+  },
+  {
+   "words": [
+    "santa"
+   ],
+   "need": [
+    "set:north_pole"
+   ]
+  },
+  {
+   "words": [
+    "christmas"
+   ],
+   "need": [
+    "set:north_pole",
+    "prop:gift",
+    "creature:hare:santa",
+    "sign"
    ]
   }
  ]
